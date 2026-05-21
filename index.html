@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfume Ratio — Fragrance Blending Calculator for iOS</title>
+  <meta name="description" content="Calculate precise fragrance oil, alcohol, and water ratios for custom perfumes. EDT, EDP, Parfum, Extrait concentrations. Top/Middle/Base note ratios. Batch scaling. No ads, 100% offline.">
+  <meta name="keywords" content="perfume calculator, fragrance ratio, blend calculator, essential oil, EDT, EDP, parfum, DIY perfume, mixing, top note, base note">
+
+  <meta property="og:title" content="Perfume Ratio — Fragrance Blending Calculator">
+  <meta property="og:description" content="Calculate precise fragrance oil, alcohol, and water ratios for custom perfumes. No ads, 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fisher0012.github.io/perfumeratio-website/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Perfume Ratio — Fragrance Blending Calculator">
+  <meta name="twitter:description" content="Calculate precise fragrance oil, alcohol, and water ratios for custom perfumes. No ads, 100% offline.">
+
+  <link rel="canonical" href="https://fisher0012.github.io/perfumeratio-website/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Perfume Ratio",
+    "operatingSystem": "iOS",
+    "applicationCategory": "LifestyleApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "2.99",
+      "priceCurrency": "USD"
+    },
+    "description": "Calculate precise fragrance oil, alcohol, and water ratios for custom perfumes. 5 concentration types, top/middle/base note ratios, batch scaling. No ads, 100% offline.",
+    "url": "https://apps.apple.com/app/id6771569582"
+  }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --purple: #8C59A6;
+      --purple-light: #F3ECF8;
+      --purple-dark: #5C3A6E;
+      --bg: #FAF8FC;
+      --card: #FFFFFF;
+      --text: #1A1A1A;
+      --muted: #666666;
+      --border: #E8DDE8;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .container { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+    .hero-label { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple); margin-bottom: 10px; }
+    h1 { font-size: 34px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.5px; }
+    .tagline { font-size: 18px; color: var(--muted); margin-bottom: 32px; }
+    .badge { display: inline-flex; align-items: center; gap: 10px; background: var(--purple); color: #fff; padding: 14px 28px; border-radius: 14px; text-decoration: none; font-size: 16px; font-weight: 600; margin-bottom: 48px; transition: background 0.15s; }
+    .badge:hover { background: #6E4080; }
+    .badge .price { font-size: 13px; font-weight: 400; opacity: 0.75; border-left: 1px solid rgba(255,255,255,0.4); padding-left: 10px; margin-left: 2px; }
+    h2 { font-size: 22px; font-weight: 700; margin: 44px 0 18px; }
+    .features { list-style: none; }
+    .features li { background: var(--card); border-radius: 14px; padding: 20px 24px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); border: 1px solid var(--border); }
+    .features li strong { display: block; font-size: 16px; margin-bottom: 4px; }
+    .features li span { font-size: 14px; color: var(--muted); }
+    .tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .tag { display: inline-block; background: var(--purple-light); color: var(--purple-dark); font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 20px; }
+    .highlight { background: var(--purple-light); border-radius: 14px; padding: 22px 26px; margin: 36px 0; border: 1px solid #D4C0E0; }
+    .highlight p { font-size: 15px; color: #2A1040; }
+    .links { margin-top: 44px; display: flex; gap: 24px; }
+    .links a { font-size: 14px; color: var(--purple-dark); text-decoration: none; font-weight: 500; }
+    .links a:hover { text-decoration: underline; }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: #AAA; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="hero-label">Fragrance Blending Calculator</p>
+    <h1>Perfume Ratio</h1>
+    <p class="tagline">Craft your signature scent with precision. Calculate every drop before you blend.</p>
+
+    <a class="badge" href="https://apps.apple.com/app/id6771569582">
+      Download on the App Store
+      <span class="price">$2.99</span>
+    </a>
+
+    <h2>Features</h2>
+    <ul class="features">
+      <li>
+        <strong>5 Concentration Types</strong>
+        <span>Eau de Cologne (2-5%), Eau de Toilette (5-15%), Eau de Parfum (15-20%), Parfum (20-30%), and Extrait (30-40%).</span>
+      </li>
+      <li>
+        <strong>Top, Middle &amp; Base Note Ratios</strong>
+        <span>Adjust the balance of your fragrance pyramid with sliders and quick presets (30/50/20, 20/50/30, 33/34/33, 25/50/25).</span>
+      </li>
+      <li>
+        <strong>Multiple Fragrance Oils</strong>
+        <span>Add as many oils as you need, assign each to a note layer, and set relative parts for precise allocation.</span>
+      </li>
+      <li>
+        <strong>Real-time Formula</strong>
+        <span>See exact volumes of alcohol, fragrance oil, and distilled water update instantly as you adjust parameters.</span>
+      </li>
+      <li>
+        <strong>Batch Scaling</strong>
+        <span>Scale your formula from ×0.5 (small samples) to ×10 (production batches) with a single tap.</span>
+      </li>
+      <li>
+        <strong>Per-Oil Breakdown</strong>
+        <span>Get the exact ml for each individual oil, color-coded by note layer, so you know exactly how much to measure.</span>
+      </li>
+    </ul>
+
+    <h2>Concentration Types</h2>
+    <div class="tag-grid">
+      <span class="tag">EDC 2-5%</span>
+      <span class="tag">EDT 5-15%</span>
+      <span class="tag">EDP 15-20%</span>
+      <span class="tag">Parfum 20-30%</span>
+      <span class="tag">Extrait 30-40%</span>
+    </div>
+
+    <div class="highlight">
+      <p><strong>100% offline. No ads. No account. No data collection.</strong><br>
+      Your formulas stay on your device. Nothing leaves your iPhone.</p>
+    </div>
+
+    <div class="links">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+
+    <footer>Perfume Ratio &copy; 2026 Donnie Shang</footer>
+  </div>
+</body>
+</html>
