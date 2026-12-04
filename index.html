@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Perfume Ratio — DIY Perfume Formula Book for iOS</title>
-  <meta name="description" content="A savable DIY perfume formula book. Save formulas, scale batches, and calculate fragrance oil, alcohol, and water ratios for EDT, EDP, Parfum, and Extrait. No ads, 100% offline.">
-  <meta name="keywords" content="perfume formula book, save formulas, fragrance ratio, blend calculator, essential oil, EDT, EDP, parfum, DIY perfume, mixing, top note, base note">
+  <meta name="apple-itunes-app" content="app-id=6771569582">
+  <title>Perfume Ratio — Online Fragrance Dilution Calculator &amp; iOS Formula Book</title>
+  <meta name="description" content="Free online perfume dilution calculator and iOS DIY perfume formula book. Calculate fragrance oil, perfumer's alcohol, and distilled water ratios for EDC, EDT, EDP, Parfum, and Extrait, plus top/middle/base note allocation.">
+  <meta name="keywords" content="perfume dilution calculator, perfume formula book, fragrance ratio calculator, EDT EDP parfum calculator, top middle base note ratio, DIY perfume blending">
 
-  <meta property="og:title" content="Perfume Ratio — DIY Perfume Formula Book">
-  <meta property="og:description" content="Save DIY perfume formulas and scale batches. Calculate precise fragrance oil, alcohol, and water ratios. No ads, 100% offline.">
+  <meta property="og:title" content="Perfume Ratio — Online Dilution Calculator &amp; DIY Formula Book">
+  <meta property="og:description" content="Calculate exact fragrance oil, alcohol, and water ml for any perfume concentration, plus top/middle/base note breakdown.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fisher0012.github.io/perfumeratio-website/">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Perfume Ratio — DIY Perfume Formula Book">
-  <meta name="twitter:description" content="Save DIY perfume formulas and scale batches. Calculate precise fragrance oil, alcohol, and water ratios. No ads, 100% offline.">
+  <meta name="twitter:title" content="Perfume Ratio — Online Dilution Calculator &amp; DIY Formula Book">
+  <meta name="twitter:description" content="Calculate exact fragrance oil, alcohol, and water ml for any perfume concentration, plus top/middle/base note breakdown.">
 
   <link rel="canonical" href="https://fisher0012.github.io/perfumeratio-website/">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MobileApplication",
+    "@type": "SoftwareApplication",
     "name": "Perfume Ratio",
     "operatingSystem": "iOS",
     "applicationCategory": "LifestyleApplication",
@@ -30,7 +31,7 @@
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "A savable DIY perfume formula book. Save formulas, scale batches, and calculate fragrance oil, alcohol, and water ratios. 5 concentration types, top/middle/base note ratios. No ads, 100% offline.",
+    "description": "Online perfume dilution calculator and offline iOS DIY perfume formula book. Save formulas, manage an oil library, restore formula versions, and export CSV/JSON.",
     "url": "https://apps.apple.com/app/id6771569582"
   }
   </script>
@@ -48,16 +49,45 @@
       --border: #E8DDE8;
     }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-    .container { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+    .container { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
     .hero-label { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple); margin-bottom: 10px; }
     h1 { font-size: 34px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.5px; }
-    .tagline { font-size: 18px; color: var(--muted); margin-bottom: 32px; }
-    .badge { display: inline-flex; align-items: center; gap: 10px; background: var(--purple); color: #fff; padding: 14px 28px; border-radius: 14px; text-decoration: none; font-size: 16px; font-weight: 600; margin-bottom: 48px; transition: background 0.15s; }
+    .tagline { font-size: 18px; color: var(--muted); margin-bottom: 28px; }
+    .badge { display: inline-flex; align-items: center; gap: 10px; background: var(--purple); color: #fff; padding: 14px 26px; border-radius: 14px; text-decoration: none; font-size: 16px; font-weight: 600; margin-bottom: 36px; transition: background 0.15s; }
     .badge:hover { background: #6E4080; }
-    .badge .price { font-size: 13px; font-weight: 400; opacity: 0.75; border-left: 1px solid rgba(255,255,255,0.4); padding-left: 10px; margin-left: 2px; }
-    h2 { font-size: 22px; font-weight: 700; margin: 44px 0 18px; }
+    .badge .price { font-size: 13px; font-weight: 400; opacity: 0.85; border-left: 1px solid rgba(255,255,255,0.4); padding-left: 10px; margin-left: 2px; }
+    h2 { font-size: 22px; font-weight: 700; margin: 40px 0 16px; }
+    .calc-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: 0 2px 12px rgba(92,58,110,0.06); margin-bottom: 36px; }
+    .calc-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .calc-head h2 { margin: 0; font-size: 20px; }
+    .calc-sub { font-size: 13px; color: var(--muted); }
+    .group { margin-bottom: 18px; }
+    .group-label { font-size: 13px; font-weight: 600; color: var(--purple-dark); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { border: 1px solid var(--border); background: #F5F2F8; color: var(--text); border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.12s; }
+    .chip small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+    .chip.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .chip.active small { color: rgba(255,255,255,0.85); }
+    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+    .input-box { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; background: #FAF8FC; }
+    .input-box input { width: 100%; border: none; background: transparent; font-size: 16px; font-weight: 600; color: var(--text); outline: none; }
+    .input-box span { font-size: 13px; color: var(--muted); }
+    input[type="range"] { width: 100%; accent-color: var(--purple); cursor: pointer; }
+    .note-slider { display: grid; grid-template-columns: 70px 1fr 46px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 14px; }
+    .note-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+    .warn { font-size: 12px; color: #C25E00; margin-top: 4px; display: none; }
+    .results-box { background: var(--purple-light); border: 1px solid #D4C0E0; border-radius: 14px; padding: 18px 20px; margin-top: 20px; }
+    .res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 560px) { .res-grid { grid-template-columns: 1fr; } }
+    .res-metric { background: #fff; border-radius: 10px; padding: 12px 14px; border: 1px solid var(--border); }
+    .res-metric .k { font-size: 12px; color: var(--muted); }
+    .res-metric .v { font-size: 20px; font-weight: 700; color: var(--purple-dark); }
+    .res-notes { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--purple-dark); padding-top: 10px; border-top: 1px solid #DECDE8; }
+    .calc-cta { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: #3A2248; }
+    .calc-cta a { background: var(--purple); color: #fff; text-decoration: none; font-weight: 600; padding: 8px 14px; border-radius: 9px; }
     .features { list-style: none; }
-    .features li { background: var(--card); border-radius: 14px; padding: 20px 24px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); border: 1px solid var(--border); }
+    .features li { background: var(--card); border-radius: 14px; padding: 18px 22px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid var(--border); }
     .features li strong { display: block; font-size: 16px; margin-bottom: 4px; }
     .features li span { font-size: 14px; color: var(--muted); }
     .tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
@@ -72,40 +102,132 @@
 </head>
 <body>
   <div class="container">
-    <p class="hero-label">DIY Perfume Formula Book</p>
+    <p class="hero-label">Online Calculator &amp; iOS Formula Book</p>
     <h1>Perfume Ratio</h1>
-    <p class="tagline">Save your formulas and scale every batch. Calculate each drop before you blend.</p>
+    <p class="tagline">Calculate fragrance oil, alcohol, and water volumes instantly — then save formulas and scale batches offline on iPhone &amp; iPad.</p>
 
     <a class="badge" href="https://apps.apple.com/app/id6771569582">
       Download on the App Store
-      <span class="price">Free</span>
+      <span class="price">Free · Optional Pro Unlock</span>
     </a>
 
-    <h2>Features</h2>
+    <section class="calc-card" aria-label="Online Perfume Dilution Calculator">
+      <div class="calc-head">
+        <h2>Perfume Dilution &amp; Batch Calculator</h2>
+        <span class="calc-sub">Instant browser tool · No signup</span>
+      </div>
+
+      <div class="group">
+        <div class="group-label">
+          <span>Concentration Type</span>
+          <span id="concOut">18.0%</span>
+        </div>
+        <div class="chip-row" id="concChips" style="margin-bottom:10px;">
+          <button type="button" class="chip" data-conc="4">EDC<small>4%</small></button>
+          <button type="button" class="chip" data-conc="10">EDT<small>10%</small></button>
+          <button type="button" class="chip active" data-conc="18">EDP<small>18%</small></button>
+          <button type="button" class="chip" data-conc="25">Parfum<small>25%</small></button>
+          <button type="button" class="chip" data-conc="35">Extrait<small>35%</small></button>
+        </div>
+        <input id="concSlider" type="range" min="1" max="50" step="0.5" value="18" aria-label="Fragrance oil percentage">
+      </div>
+
+      <div class="row-2 group">
+        <div>
+          <div class="group-label"><span>Total Batch Volume</span></div>
+          <div class="input-box" style="margin-bottom:8px;">
+            <input id="volInput" type="number" min="1" max="10000" step="1" value="30" aria-label="Total volume in ml">
+            <span>ml</span>
+          </div>
+          <div class="chip-row" id="volPresets">
+            <button type="button" class="chip" data-vol="10">10ml</button>
+            <button type="button" class="chip active" data-vol="30">30ml</button>
+            <button type="button" class="chip" data-vol="50">50ml</button>
+            <button type="button" class="chip" data-vol="100">100ml</button>
+          </div>
+        </div>
+        <div>
+          <div class="group-label"><span>Distilled Water &amp; Scale</span></div>
+          <div class="input-box" style="margin-bottom:8px;">
+            <input id="waterInput" type="number" min="0" max="40" step="0.5" value="5" aria-label="Distilled water percentage">
+            <span>% water</span>
+          </div>
+          <div class="chip-row" id="scaleChips">
+            <button type="button" class="chip" data-scale="0.5">&times;0.5</button>
+            <button type="button" class="chip active" data-scale="1">&times;1</button>
+            <button type="button" class="chip" data-scale="2">&times;2</button>
+            <button type="button" class="chip" data-scale="5">&times;5</button>
+            <button type="button" class="chip" data-scale="10">&times;10</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-label"><span>Top / Middle / Base Note Pyramid</span></div>
+        <div class="note-slider">
+          <span><i class="note-dot" style="background:#eab308"></i>Top</span>
+          <input id="topSlider" type="range" min="0" max="100" step="1" value="30" aria-label="Top note percentage">
+          <strong id="topOut">30%</strong>
+        </div>
+        <div class="note-slider">
+          <span><i class="note-dot" style="background:#f97316"></i>Middle</span>
+          <input id="midSlider" type="range" min="0" max="100" step="1" value="50" aria-label="Middle note percentage">
+          <strong id="midOut">50%</strong>
+        </div>
+        <div class="note-slider">
+          <span><i class="note-dot" style="background:#92400e"></i>Base</span>
+          <input id="baseSlider" type="range" min="0" max="100" step="1" value="20" aria-label="Base note percentage">
+          <strong id="baseOut">20%</strong>
+        </div>
+        <div class="chip-row" id="pyramidPresets" style="margin-top:8px;">
+          <button type="button" class="chip active" data-py="30,50,20">30/50/20</button>
+          <button type="button" class="chip" data-py="20,50,30">20/50/30</button>
+          <button type="button" class="chip" data-py="33,34,33">33/34/33</button>
+          <button type="button" class="chip" data-py="25,50,25">25/50/25</button>
+        </div>
+        <p id="sumWarn" class="warn">Note ratios currently sum to <span id="sumPct">100</span>% (100% recommended).</p>
+      </div>
+
+      <div class="results-box">
+        <div class="res-grid">
+          <div class="res-metric"><div class="k">Perfumer's Alcohol</div><div class="v" id="alcRes">23.10 ml</div></div>
+          <div class="res-metric"><div class="k">Fragrance Oil</div><div class="v" id="oilRes">5.40 ml</div></div>
+          <div class="res-metric"><div class="k">Distilled Water</div><div class="v" id="watRes">1.50 ml</div></div>
+        </div>
+        <div class="res-notes">
+          <span>Top Notes: <strong id="topMl">1.62 ml</strong></span>
+          <span>Middle Notes: <strong id="midMl">2.70 ml</strong></span>
+          <span>Base Notes: <strong id="baseMl">1.08 ml</strong></span>
+          <span>Batch Total: <strong id="totMl">30.00 ml</strong></span>
+        </div>
+        <div class="calc-cta">
+          <span>Want to save per-oil breakdowns, manage your fragrance oil library &amp; export CSV/JSON?</span>
+          <a href="https://apps.apple.com/app/id6771569582">Save in iOS App</a>
+        </div>
+      </div>
+    </section>
+
+    <h2>iOS Formula Book Features</h2>
     <ul class="features">
+      <li>
+        <strong>Savable Formula Book &amp; Oil Library</strong>
+        <span>Save formulas with typed fragrance oils, Latin names, and suppliers for quick reuse across blends.</span>
+      </li>
       <li>
         <strong>5 Concentration Types</strong>
         <span>Eau de Cologne (2-5%), Eau de Toilette (5-15%), Eau de Parfum (15-20%), Parfum (20-30%), and Extrait (30-40%).</span>
       </li>
       <li>
-        <strong>Top, Middle &amp; Base Note Ratios</strong>
-        <span>Adjust the balance of your fragrance pyramid with sliders and quick presets (30/50/20, 20/50/30, 33/34/33, 25/50/25).</span>
+        <strong>Version History &amp; Restore</strong>
+        <span>Automatic snapshots when you revise a formula so you can compare trials and restore previous ratios anytime.</span>
       </li>
       <li>
-        <strong>Multiple Fragrance Oils</strong>
-        <span>Add as many oils as you need, assign each to a note layer, and set relative parts for precise allocation.</span>
+        <strong>Batch Scaling &amp; Per-Oil Breakdown</strong>
+        <span>Scale from &times;0.5 tester vials to &times;10 production batches with exact ml per oil, color-coded by note layer.</span>
       </li>
       <li>
-        <strong>Real-time Formula</strong>
-        <span>See exact volumes of alcohol, fragrance oil, and distilled water update instantly as you adjust parameters.</span>
-      </li>
-      <li>
-        <strong>Batch Scaling</strong>
-        <span>Scale your formula from ×0.5 (small samples) to ×10 (production batches) with a single tap.</span>
-      </li>
-      <li>
-        <strong>Per-Oil Breakdown</strong>
-        <span>Get the exact ml for each individual oil, color-coded by note layer, so you know exactly how much to measure.</span>
+        <strong>Free + One-Time Pro Unlock</strong>
+        <span>Start free with up to 3 formulas, 20 fragrance oils, and recent version history. One-time Pro unlock removes limits and adds CSV/JSON export, backup import, and full version restore.</span>
       </li>
     </ul>
 
@@ -120,7 +242,7 @@
 
     <div class="highlight">
       <p><strong>100% offline. No ads. No account. No data collection.</strong><br>
-      Your formulas stay on your device. Nothing leaves your iPhone.</p>
+      Your formulas and oil library stay on your iPhone or iPad. Nothing leaves your device.</p>
     </div>
 
     <div class="links">
@@ -130,5 +252,115 @@
 
     <footer>Perfume Ratio &copy; 2026 Donnie Shang</footer>
   </div>
+
+  <script>
+    (function () {
+      var concSlider = document.getElementById('concSlider');
+      var concOut = document.getElementById('concOut');
+      var volInput = document.getElementById('volInput');
+      var waterInput = document.getElementById('waterInput');
+      var topSlider = document.getElementById('topSlider');
+      var midSlider = document.getElementById('midSlider');
+      var baseSlider = document.getElementById('baseSlider');
+      var scale = 1;
+
+      function setActive(containerId, selectorFn) {
+        var btns = document.getElementById(containerId).querySelectorAll('.chip');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', selectorFn(btns[i]));
+        }
+      }
+
+      function render() {
+        var conc = parseFloat(concSlider.value) || 0;
+        var baseVol = Math.max(0, parseFloat(volInput.value) || 0);
+        var waterPct = Math.max(0, Math.min(100, parseFloat(waterInput.value) || 0));
+        var topPct = parseFloat(topSlider.value) || 0;
+        var midPct = parseFloat(midSlider.value) || 0;
+        var basePct = parseFloat(baseSlider.value) || 0;
+
+        concOut.textContent = conc.toFixed(1) + '%';
+        document.getElementById('topOut').textContent = Math.round(topPct) + '%';
+        document.getElementById('midOut').textContent = Math.round(midPct) + '%';
+        document.getElementById('baseOut').textContent = Math.round(basePct) + '%';
+
+        var ratioSum = topPct + midPct + basePct;
+        var warn = document.getElementById('sumWarn');
+        warn.style.display = Math.abs(ratioSum - 100) > 0.1 ? 'block' : 'none';
+        document.getElementById('sumPct').textContent = Math.round(ratioSum);
+
+        var totalVol = baseVol * scale;
+        var oilVol = totalVol * (conc / 100);
+        var waterVol = totalVol * (waterPct / 100);
+        var alcVol = Math.max(0, totalVol - oilVol - waterVol);
+
+        document.getElementById('alcRes').textContent = alcVol.toFixed(2) + ' ml';
+        document.getElementById('oilRes').textContent = oilVol.toFixed(2) + ' ml';
+        document.getElementById('watRes').textContent = waterVol.toFixed(2) + ' ml';
+        document.getElementById('totMl').textContent = totalVol.toFixed(2) + ' ml';
+        document.getElementById('topMl').textContent = (oilVol * (topPct / 100)).toFixed(2) + ' ml';
+        document.getElementById('midMl').textContent = (oilVol * (midPct / 100)).toFixed(2) + ' ml';
+        document.getElementById('baseMl').textContent = (oilVol * (basePct / 100)).toFixed(2) + ' ml';
+      }
+
+      document.getElementById('concChips').addEventListener('click', function (e) {
+        var btn = e.target.closest('.chip');
+        if (!btn) return;
+        concSlider.value = btn.getAttribute('data-conc');
+        setActive('concChips', function (b) { return b === btn; });
+        render();
+      });
+
+      concSlider.addEventListener('input', function () {
+        var val = parseFloat(concSlider.value);
+        setActive('concChips', function (b) { return parseFloat(b.getAttribute('data-conc')) === val; });
+        render();
+      });
+
+      document.getElementById('volPresets').addEventListener('click', function (e) {
+        var btn = e.target.closest('.chip');
+        if (!btn) return;
+        volInput.value = btn.getAttribute('data-vol');
+        setActive('volPresets', function (b) { return b === btn; });
+        render();
+      });
+
+      volInput.addEventListener('input', function () {
+        var val = parseFloat(volInput.value);
+        setActive('volPresets', function (b) { return parseFloat(b.getAttribute('data-vol')) === val; });
+        render();
+      });
+
+      waterInput.addEventListener('input', render);
+
+      document.getElementById('scaleChips').addEventListener('click', function (e) {
+        var btn = e.target.closest('.chip');
+        if (!btn) return;
+        scale = parseFloat(btn.getAttribute('data-scale')) || 1;
+        setActive('scaleChips', function (b) { return b === btn; });
+        render();
+      });
+
+      document.getElementById('pyramidPresets').addEventListener('click', function (e) {
+        var btn = e.target.closest('.chip');
+        if (!btn) return;
+        var parts = btn.getAttribute('data-py').split(',');
+        topSlider.value = parts[0];
+        midSlider.value = parts[1];
+        baseSlider.value = parts[2];
+        setActive('pyramidPresets', function (b) { return b === btn; });
+        render();
+      });
+
+      [topSlider, midSlider, baseSlider].forEach(function (el) {
+        el.addEventListener('input', function () {
+          setActive('pyramidPresets', function () { return false; });
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
 </body>
 </html>
