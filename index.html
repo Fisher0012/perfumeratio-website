@@ -18,6 +18,8 @@
   <meta name="twitter:description" content="Calculate exact fragrance oil, alcohol, and water ml for any perfume concentration, plus top/middle/base note breakdown.">
 
   <link rel="canonical" href="https://fisher0012.github.io/perfumeratio-website/">
+  <link rel="alternate" hreflang="en" href="https://fisher0012.github.io/perfumeratio-website/">
+  <link rel="alternate" hreflang="ja" href="https://fisher0012.github.io/perfumeratio-website/#ja">
 
   <script type="application/ld+json">
   {
@@ -97,18 +99,27 @@
     .links { margin-top: 44px; display: flex; gap: 24px; }
     .links a { font-size: 14px; color: var(--purple-dark); text-decoration: none; font-weight: 500; }
     .links a:hover { text-decoration: underline; }
+    .lang { font-size: 14px; margin-bottom: 22px; display: flex; gap: 12px; align-items: center; }
+    .lang button { background: #F5F2F8; border: 1px solid var(--border); color: var(--purple-dark); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .lang button.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .lang a { color: var(--purple-dark); text-decoration: none; font-weight: 500; }
     footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: #AAA; text-align: center; }
   </style>
 </head>
 <body>
   <div class="container">
-    <p class="hero-label">Online Calculator &amp; iOS Formula Book</p>
+    <p class="hero-label" data-i18n="heroLabel">Online Calculator &amp; iOS Formula Book</p>
     <h1>Perfume Ratio</h1>
-    <p class="tagline">Calculate fragrance oil, alcohol, and water volumes instantly — then save formulas and scale batches offline on iPhone &amp; iPad.</p>
+    <p class="tagline" data-i18n="tagline">Calculate fragrance oil, alcohol, and water volumes instantly — then save formulas and scale batches offline on iPhone &amp; iPad.</p>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="langEnBtn" class="active" data-lang="en">English</button>
+      <button type="button" id="langJaBtn" data-lang="ja">日本語</button>
+      <a href="#ja">日本語ガイド ↓</a>
+    </div>
 
     <a class="badge" href="https://apps.apple.com/app/id6771569582">
-      Download on the App Store
-      <span class="price">Free · Optional Pro Unlock</span>
+      <span data-i18n="storeCta">Download on the App Store</span>
+      <span class="price" data-i18n="storePrice">Free · Optional Pro Unlock</span>
     </a>
 
     <section class="calc-card" aria-label="Online Perfume Dilution Calculator">
@@ -250,6 +261,26 @@
       <a href="privacy.html">Privacy Policy</a>
     </div>
 
+    <section id="ja" lang="ja" style="margin-top:44px;padding-top:32px;border-top:1px solid var(--border);">
+      <h2>日本語ガイド（香水レシピ・希釈計算）</h2>
+      <p class="tagline" style="margin-bottom:18px;">EDC・EDT・EDP・パルファムの香料・無水エタノール・精製水の比率をブラウザで即計算。レシピ保存とバッチ倍率は iPhone / iPad アプリでオフライン管理できます。</p>
+      <ul class="features">
+        <li>
+          <strong>保存できる調香レシピ帳 &amp; 香料ライブラリ</strong>
+          <span>トップ・ミドル・ベースノートの配合比率、ラテン語学名や仕入先メモをまとめて保存し、次回調合時にすぐ再利用できます。</span>
+        </li>
+        <li>
+          <strong>バージョン履歴 &amp; 0.5x〜10x バッチ倍率</strong>
+          <span>試作サンプル（0.5x）から本生産バッチ（10x）まで各香料の ml 数を一括計算。無料版はレシピ 3 件・香料 20 件まで、Pro 買い切りで無制限＆CSV/JSON 書き出しに対応。</span>
+        </li>
+      </ul>
+      <div class="links" style="margin-top:20px;">
+        <a href="https://apps.apple.com/jp/app/id6771569582">App Store（日本）で見る</a>
+        <a href="support.html">サポート</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+      </div>
+    </section>
+
     <footer>Perfume Ratio &copy; 2026 Donnie Shang</footer>
   </div>
 
@@ -360,6 +391,37 @@
       });
 
       render();
+
+      var i18n = {
+        en: {
+          heroLabel: "Online Calculator & iOS Formula Book",
+          tagline: "Calculate fragrance oil, alcohol, and water volumes instantly — then save formulas and scale batches offline on iPhone & iPad.",
+          storeCta: "Download on the App Store",
+          storePrice: "Free · Optional Pro Unlock"
+        },
+        ja: {
+          heroLabel: "無料オンライン調香計算機 & iOS レシピ帳",
+          tagline: "香料・無水エタノール・精製水の比率とトップ/ミドル/ベース配合を即座に計算。レシピ保存やバッチ倍率は iPhone / iPad で。",
+          storeCta: "App Store で入手",
+          storePrice: "無料（3レシピまで）・Pro 買い切り"
+        }
+      };
+
+      function applyLang(lang) {
+        var dict = i18n[lang] || i18n.en;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.getElementById('langEnBtn').classList.toggle('active', lang === 'en');
+        document.getElementById('langJaBtn').classList.toggle('active', lang === 'ja');
+      }
+
+      document.getElementById('langEnBtn').addEventListener('click', function () { applyLang('en'); });
+      document.getElementById('langJaBtn').addEventListener('click', function () { applyLang('ja'); });
+      if ((navigator.language || '').toLowerCase().indexOf('ja') === 0 || window.location.hash === '#ja') {
+        applyLang('ja');
+      }
     })();
   </script>
 </body>
