@@ -117,20 +117,20 @@
       <a href="#ja">日本語ガイド ↓</a>
     </div>
 
-    <a class="badge" href="https://apps.apple.com/app/id6771569582">
+    <a class="badge" id="mainStoreBadge" href="https://apps.apple.com/app/id6771569582">
       <span data-i18n="storeCta">Download on the App Store</span>
       <span class="price" data-i18n="storePrice">Free · Optional Pro Unlock</span>
     </a>
 
     <section class="calc-card" aria-label="Online Perfume Dilution Calculator">
       <div class="calc-head">
-        <h2>Perfume Dilution &amp; Batch Calculator</h2>
-        <span class="calc-sub">Instant browser tool · No signup</span>
+        <h2 data-i18n="calcTitle">Perfume Dilution &amp; Batch Calculator</h2>
+        <span class="calc-sub" data-i18n="calcSub">Instant browser tool · No signup</span>
       </div>
 
       <div class="group">
         <div class="group-label">
-          <span>Concentration Type</span>
+          <span data-i18n="concLabel">Concentration Type</span>
           <span id="concOut">18.0%</span>
         </div>
         <div class="chip-row" id="concChips" style="margin-bottom:10px;">
@@ -145,7 +145,7 @@
 
       <div class="row-2 group">
         <div>
-          <div class="group-label"><span>Total Batch Volume</span></div>
+          <div class="group-label"><span data-i18n="volLabel">Total Batch Volume</span></div>
           <div class="input-box" style="margin-bottom:8px;">
             <input id="volInput" type="number" min="1" max="10000" step="1" value="30" aria-label="Total volume in ml">
             <span>ml</span>
@@ -158,10 +158,10 @@
           </div>
         </div>
         <div>
-          <div class="group-label"><span>Distilled Water &amp; Scale</span></div>
+          <div class="group-label"><span data-i18n="waterScaleLabel">Distilled Water &amp; Scale</span></div>
           <div class="input-box" style="margin-bottom:8px;">
             <input id="waterInput" type="number" min="0" max="40" step="0.5" value="5" aria-label="Distilled water percentage">
-            <span>% water</span>
+            <span data-i18n="waterUnit">% water</span>
           </div>
           <div class="chip-row" id="scaleChips">
             <button type="button" class="chip" data-scale="0.5">&times;0.5</button>
@@ -174,19 +174,19 @@
       </div>
 
       <div class="group">
-        <div class="group-label"><span>Top / Middle / Base Note Pyramid</span></div>
+        <div class="group-label"><span data-i18n="pyramidLabel">Top / Middle / Base Note Pyramid</span></div>
         <div class="note-slider">
-          <span><i class="note-dot" style="background:#eab308"></i>Top</span>
+          <span><i class="note-dot" style="background:#eab308"></i><span data-i18n="topLabel">Top</span></span>
           <input id="topSlider" type="range" min="0" max="100" step="1" value="30" aria-label="Top note percentage">
           <strong id="topOut">30%</strong>
         </div>
         <div class="note-slider">
-          <span><i class="note-dot" style="background:#f97316"></i>Middle</span>
+          <span><i class="note-dot" style="background:#f97316"></i><span data-i18n="midLabel">Middle</span></span>
           <input id="midSlider" type="range" min="0" max="100" step="1" value="50" aria-label="Middle note percentage">
           <strong id="midOut">50%</strong>
         </div>
         <div class="note-slider">
-          <span><i class="note-dot" style="background:#92400e"></i>Base</span>
+          <span><i class="note-dot" style="background:#92400e"></i><span data-i18n="baseLabel">Base</span></span>
           <input id="baseSlider" type="range" min="0" max="100" step="1" value="20" aria-label="Base note percentage">
           <strong id="baseOut">20%</strong>
         </div>
@@ -196,24 +196,25 @@
           <button type="button" class="chip" data-py="33,34,33">33/34/33</button>
           <button type="button" class="chip" data-py="25,50,25">25/50/25</button>
         </div>
-        <p id="sumWarn" class="warn">Note ratios currently sum to <span id="sumPct">100</span>% (100% recommended).</p>
+        <p id="sumWarn" class="warn"><span data-i18n="sumWarnPrefix">Note ratios currently sum to </span><span id="sumPct">100</span><span data-i18n="sumWarnSuffix">% (100% recommended).</span></p>
       </div>
 
       <div class="results-box">
         <div class="res-grid">
-          <div class="res-metric"><div class="k">Perfumer's Alcohol</div><div class="v" id="alcRes">23.10 ml</div></div>
-          <div class="res-metric"><div class="k">Fragrance Oil</div><div class="v" id="oilRes">5.40 ml</div></div>
-          <div class="res-metric"><div class="k">Distilled Water</div><div class="v" id="watRes">1.50 ml</div></div>
+          <div class="res-metric"><div class="k" data-i18n="resAlc">Perfumer's Alcohol</div><div class="v" id="alcRes">23.10 ml</div></div>
+          <div class="res-metric"><div class="k" data-i18n="resOil">Fragrance Oil</div><div class="v" id="oilRes">5.40 ml</div></div>
+          <div class="res-metric"><div class="k" data-i18n="resWat">Distilled Water</div><div class="v" id="watRes">1.50 ml</div></div>
         </div>
         <div class="res-notes">
-          <span>Top Notes: <strong id="topMl">1.62 ml</strong></span>
-          <span>Middle Notes: <strong id="midMl">2.70 ml</strong></span>
-          <span>Base Notes: <strong id="baseMl">1.08 ml</strong></span>
-          <span>Batch Total: <strong id="totMl">30.00 ml</strong></span>
+          <span><span data-i18n="resTop">Top Notes</span>: <strong id="topMl">1.62 ml</strong></span>
+          <span><span data-i18n="resMid">Middle Notes</span>: <strong id="midMl">2.70 ml</strong></span>
+          <span><span data-i18n="resBase">Base Notes</span>: <strong id="baseMl">1.08 ml</strong></span>
+          <span><span data-i18n="resTot">Batch Total</span>: <strong id="totMl">30.00 ml</strong></span>
+          <span><span data-i18n="resDrops">Oil Drops (~20/ml)</span>: <strong id="oilDrops">108</strong></span>
         </div>
         <div class="calc-cta">
-          <span>Want to save per-oil breakdowns, manage your fragrance oil library &amp; export CSV/JSON?</span>
-          <a href="https://apps.apple.com/app/id6771569582">Save in iOS App</a>
+          <span data-i18n="calcCtaText">Want to save per-oil breakdowns, manage your fragrance oil library &amp; export CSV/JSON?</span>
+          <a id="calcCtaLink" href="https://apps.apple.com/app/id6771569582" data-i18n="calcCtaBtn">Save in iOS App</a>
         </div>
       </div>
     </section>
@@ -332,6 +333,7 @@
         document.getElementById('topMl').textContent = (oilVol * (topPct / 100)).toFixed(2) + ' ml';
         document.getElementById('midMl').textContent = (oilVol * (midPct / 100)).toFixed(2) + ' ml';
         document.getElementById('baseMl').textContent = (oilVol * (basePct / 100)).toFixed(2) + ' ml';
+        document.getElementById('oilDrops').textContent = Math.round(oilVol * 20).toLocaleString();
       }
 
       document.getElementById('concChips').addEventListener('click', function (e) {
@@ -397,22 +399,74 @@
           heroLabel: "Online Calculator & iOS Formula Book",
           tagline: "Calculate fragrance oil, alcohol, and water volumes instantly — then save formulas and scale batches offline on iPhone & iPad.",
           storeCta: "Download on the App Store",
-          storePrice: "Free · Optional Pro Unlock"
+          storePrice: "Free · Optional Pro Unlock",
+          calcTitle: "Perfume Dilution & Batch Calculator",
+          calcSub: "Instant browser tool · No signup",
+          concLabel: "Concentration Type",
+          volLabel: "Total Batch Volume",
+          waterScaleLabel: "Distilled Water & Scale",
+          waterUnit: "% water",
+          pyramidLabel: "Top / Middle / Base Note Pyramid",
+          topLabel: "Top",
+          midLabel: "Middle",
+          baseLabel: "Base",
+          sumWarnPrefix: "Note ratios currently sum to ",
+          sumWarnSuffix: "% (100% recommended).",
+          resAlc: "Perfumer's Alcohol",
+          resOil: "Fragrance Oil",
+          resWat: "Distilled Water",
+          resTop: "Top Notes",
+          resMid: "Middle Notes",
+          resBase: "Base Notes",
+          resTot: "Batch Total",
+          resDrops: "Oil Drops (~20/ml)",
+          calcCtaText: "Want to save per-oil breakdowns, manage your fragrance oil library & export CSV/JSON?",
+          calcCtaBtn: "Save in iOS App"
         },
         ja: {
           heroLabel: "無料オンライン調香計算機 & iOS レシピ帳",
           tagline: "香料・無水エタノール・精製水の比率とトップ/ミドル/ベース配合を即座に計算。レシピ保存やバッチ倍率は iPhone / iPad で。",
           storeCta: "App Store で入手",
-          storePrice: "無料（3レシピまで）・Pro 買い切り"
+          storePrice: "無料（3レシピまで）・Pro 買い切り",
+          calcTitle: "香水希釈・バッチ倍率オンライン計算機",
+          calcSub: "登録不要・ブラウザで即計算",
+          concLabel: "賦香率（濃度タイプ）",
+          volLabel: "合計バッチ容量",
+          waterScaleLabel: "精製水割合 & バッチ倍率",
+          waterUnit: "% 精製水",
+          pyramidLabel: "トップ / ミドル / ベースノート比率",
+          topLabel: "トップ",
+          midLabel: "ミドル",
+          baseLabel: "ベース",
+          sumWarnPrefix: "ノート比率の合計が ",
+          sumWarnSuffix: "% です（100% を推奨）。",
+          resAlc: "無水エタノール",
+          resOil: "香料オイル合計",
+          resWat: "精製水",
+          resTop: "トップノート",
+          resMid: "ミドルノート",
+          resBase: "ベースノート",
+          resTot: "バッチ総量",
+          resDrops: "香料滴数（約20滴/ml）",
+          calcCtaText: "香料別の ml 配分保存・香料ライブラリ・CSV/JSON 書き出しは iOS アプリで。",
+          calcCtaBtn: "iPhone で保存する"
         }
       };
 
       function applyLang(lang) {
         var dict = i18n[lang] || i18n.en;
+        document.documentElement.lang = lang === 'ja' ? 'ja' : 'en';
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
           var key = el.getAttribute('data-i18n');
           if (dict[key]) el.textContent = dict[key];
         });
+        var storeUrl = lang === 'ja'
+          ? 'https://apps.apple.com/jp/app/id6771569582'
+          : 'https://apps.apple.com/app/id6771569582';
+        var mainBadge = document.getElementById('mainStoreBadge');
+        var ctaLink = document.getElementById('calcCtaLink');
+        if (mainBadge) mainBadge.href = storeUrl;
+        if (ctaLink) ctaLink.href = storeUrl;
         document.getElementById('langEnBtn').classList.toggle('active', lang === 'en');
         document.getElementById('langJaBtn').classList.toggle('active', lang === 'ja');
       }
