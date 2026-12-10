@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-itunes-app" content="app-id=6771569582">
+  <meta name="factory-ping-url" content="https://app-factory-v3-edge.app-factory-v3-edge.workers.dev/v1/ping">
+  <title>Neroli (Orange Blossom) Oil Dilution Ratio, IFRA Limit &amp; Grams Calculator | Perfume Ratio</title>
+  <meta name="description" content="Instant Neroli (Orange Blossom) Oil dilution calculator: check IFRA Category 4 dermal safety cap (15.00% Max (IFRA Cat 4)), convert ml to grams (0.875 g/ml) &amp; drops, and scale DIY perfume or candle batches.">
+  <link rel="canonical" href="https://fisher0012.github.io/perfumeratio-website/guides/neroli-blossom-dilution/">
+  <meta property="og:title" content="Neroli (Orange Blossom) Oil — IFRA Limit &amp; Dilution Calculator">
+  <meta property="og:description" content="Honeyed green-floral Mediterranean citrus blossom. Calculate exact ml, grams, drops, and IFRA Cat 4 compliance instantly.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fisher0012.github.io/perfumeratio-website/guides/neroli-blossom-dilution/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Perfume Ratio Calculator", "item": "https://fisher0012.github.io/perfumeratio-website/"}, {"@type": "ListItem", "position": 2, "name": "Dilution & IFRA Guides", "item": "https://fisher0012.github.io/perfumeratio-website/guides/"}, {"@type": "ListItem", "position": 3, "name": "Neroli (Orange Blossom) Oil", "item": "https://fisher0012.github.io/perfumeratio-website/guides/neroli-blossom-dilution/"}]}, {"@type": "SoftwareApplication", "name": "Perfume Ratio: Fragrance Calc", "operatingSystem": "iOS", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://apps.apple.com/app/apple-store/id6771569582?pt=127849200&ct=pseo_neroli-blossom-dilution&mt=8", "description": "Offline iOS perfume formula book, IFRA Category 4 safety checker, and batch dilution calculator for Neroli (Orange Blossom) Oil."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the IFRA Category 4 dermal limit for Neroli (Orange Blossom) Oil?", "acceptedAnswer": {"@type": "Answer", "text": "For fine fragrance leave-on skin applications (IFRA 51st Amendment Category 4), Neroli (Orange Blossom) Oil has a reference ceiling of 15.00% Max (IFRA Cat 4). Classic Eau de Cologne signature; combine with petitgrain and bergamot FCF for luminous longevity."}}, {"@type": "Question", "name": "How do I convert Neroli (Orange Blossom) Oil drops and ml into grams?", "acceptedAnswer": {"@type": "Answer", "text": "Neroli (Orange Blossom) Oil has an approximate specific gravity of 0.875 g/ml (~23-27 drops per gram depending on pipette tip). Multiply volume in ml by 0.875 for exact gram weight."}}, {"@type": "Question", "name": "What fragrance notes blend well with Neroli (Orange Blossom) Oil?", "acceptedAnswer": {"@type": "Answer", "text": "Classified as a Top note (Honeyed green-floral Mediterranean citrus blossom), Neroli (Orange Blossom) Oil pairs harmoniously with Bergamot, Petitgrain, Lemon, Musk."}}]}]}</script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --purple: #8C59A6; --purple-dark: #5C3A6E; --purple-light: #F3ECF8; --bg: #FAF8FC; --card: #FFFFFF; --text: #1A1A1A; --muted: #5F5A66; --border: #E6DCEB; --ok: #0F7B4B; --ok-bg: #E8F7EF; --danger: #B42318; --danger-bg: #FEECEB; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 36px 20px 72px; }
+    .crumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .crumb a { color: var(--purple-dark); text-decoration: none; font-weight: 500; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill { font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: var(--purple-light); color: var(--purple-dark); }
+    h1 { font-size: 30px; line-height: 1.25; margin-bottom: 10px; letter-spacing: -0.3px; }
+    .lead { font-size: 16px; color: var(--muted); margin-bottom: 22px; }
+    .cta-top { display: inline-flex; align-items: center; gap: 10px; background: var(--purple); color: #fff; text-decoration: none; padding: 13px 22px; border-radius: 13px; font-weight: 600; font-size: 15px; margin-bottom: 28px; }
+    .cta-top:hover { background: var(--purple-dark); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(92,58,110,0.05); }
+    .spec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 580px) { .spec-grid { grid-template-columns: 1fr; } }
+    .spec { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .spec .k { font-size: 12px; color: var(--muted); }
+    .spec .v { font-size: 17px; font-weight: 700; color: var(--purple-dark); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .ctrl { margin-bottom: 14px; }
+    .ctrl label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--purple-dark); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--purple); cursor: pointer; }
+    .out-box { background: var(--purple-light); border: 1px solid #D5C1E2; border-radius: 14px; padding: 16px; margin-top: 16px; }
+    .out-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 580px) { .out-grid { grid-template-columns: 1fr; } }
+    .out-item { background: #fff; border-radius: 10px; padding: 11px 13px; border: 1px solid var(--border); }
+    .out-item .k { font-size: 11px; color: var(--muted); }
+    .out-item .v { font-size: 18px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .ifra-banner { margin-top: 12px; padding: 11px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .ifra-ok { background: var(--ok-bg); color: var(--ok); }
+    .ifra-bad { background: var(--danger-bg); color: var(--danger); }
+    h2 { font-size: 20px; margin: 26px 0 12px; }
+    .faq-item { border-top: 1px solid var(--border); padding: 14px 0; }
+    .faq-item h3 { font-size: 15px; margin-bottom: 6px; color: var(--purple-dark); }
+    .faq-item p { font-size: 14px; color: var(--muted); }
+    .bottom-cta { background: var(--purple-light); border: 1px solid #D5C1E2; border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-top: 28px; }
+    .bottom-cta a { background: var(--purple); color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 11px; font-weight: 600; font-size: 14px; }
+    footer { margin-top: 42px; font-size: 13px; color: #8E8896; text-align: center; }
+    footer a { color: var(--purple-dark); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="crumb"><a href="../../index.html">Perfume Ratio</a> &rsaquo; <a href="../index.html">Dilution &amp; IFRA Guides</a> &rsaquo; Neroli (Orange Blossom) Oil</nav>
+    <div class="pill-row">
+      <span class="pill">Floral Heart Notes</span>
+      <span class="pill">Top Note</span>
+      <span class="pill">Specific Gravity 0.875 g/ml</span>
+    </div>
+    <h1>Neroli (Orange Blossom) Oil — Dilution Ratio, IFRA Safety Limit &amp; Grams Calculator</h1>
+    <p class="lead">Honeyed green-floral Mediterranean citrus blossom. Classic Eau de Cologne signature; combine with petitgrain and bergamot FCF for luminous longevity.</p>
+
+    <a class="cta-top" href="https://apps.apple.com/app/apple-store/id6771569582?pt=127849200&amp;ct=pseo_neroli-blossom-dilution&amp;mt=8" data-store-cta="top">
+      <span>Open in Perfume Ratio iOS App</span>
+      <span style="opacity:0.85;font-weight:400;font-size:13px;">Save Formula &amp; Print PDF Bench Card &rarr;</span>
+    </a>
+
+    <section class="card" aria-label="Interactive IFRA and Grams Calculator">
+      <div class="spec-grid">
+        <div class="spec"><div class="k">IFRA Cat 4 Reference Cap</div><div class="v">15.00% Max (IFRA Cat 4)</div></div>
+        <div class="spec"><div class="k">Specific Gravity (20&deg;C)</div><div class="v">0.875 g/ml</div></div>
+        <div class="spec"><div class="k">Best Blending Accords</div><div class="v" style="font-size:14px;">Bergamot, Petitgrain, Lemon, Musk</div></div>
+      </div>
+
+      <div class="ctrl">
+        <label><span>Finished Batch Volume</span><span id="vOut">30 ml</span></label>
+        <input id="vSlider" type="range" min="5" max="250" step="5" value="30">
+      </div>
+      <div class="ctrl">
+        <label><span>Total Fragrance Oil Concentration</span><span id="cOut">12.0%</span></label>
+        <input id="cSlider" type="range" min="1" max="40" step="0.5" value="12.0">
+      </div>
+      <div class="ctrl">
+        <label><span>Neroli (Orange Blossom) Oil Share Inside Concentrate</span><span id="sOut">20%</span></label>
+        <input id="sSlider" type="range" min="0.5" max="100" step="0.5" value="20">
+      </div>
+
+      <div class="out-box">
+        <div class="out-grid">
+          <div class="out-item"><div class="k">Neroli (Orange Blossom) Oil Volume</div><div class="v" id="ingMl">0.00 ml</div></div>
+          <div class="out-item"><div class="k">Neroli (Orange Blossom) Oil Weight</div><div class="v" id="ingG">0.00 g</div></div>
+          <div class="out-item"><div class="k">Est. Pipette Drops</div><div class="v" id="ingDrops">0 drops</div></div>
+          <div class="out-item"><div class="k">Total Fragrance Concentrate</div><div class="v" id="totOil">0.00 ml</div></div>
+          <div class="out-item"><div class="k">Perfumer's Alcohol / Carrier</div><div class="v" id="totAlc">0.00 ml</div></div>
+          <div class="out-item"><div class="k">Finished Product Level</div><div class="v" id="finPct">0.00%</div></div>
+        </div>
+        <div id="ifraBox" class="ifra-banner ifra-ok">Checking IFRA Category 4 dermal limit...</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">Formulation &amp; IFRA FAQ — Neroli (Orange Blossom) Oil</h2>
+      <div class="faq-item">
+        <h3>What is the IFRA Category 4 dermal limit for Neroli (Orange Blossom) Oil?</h3>
+        <p>Under IFRA 51st Amendment Category 4 (fine fragrance sprays &amp; leave-on perfumery), the reference ceiling is <strong>15.00% Max (IFRA Cat 4)</strong> in the finished product. Classic Eau de Cologne signature; combine with petitgrain and bergamot FCF for luminous longevity.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I convert Neroli (Orange Blossom) Oil drops and milliliters into grams?</h3>
+        <p>With a specific gravity near <strong>0.875 g/ml</strong>, 1.00 ml of Neroli (Orange Blossom) Oil weighs approximately <strong>0.88 grams</strong>. Weighing in grams on a 0.01g scale avoids pipette drop-size drift when scaling from 10ml testers to 100ml flacons.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Which notes pair best with Neroli (Orange Blossom) Oil?</h3>
+        <p>As a <strong>Top note</strong> (Honeyed green-floral Mediterranean citrus blossom), Neroli (Orange Blossom) Oil blends seamlessly with <strong>Bergamot, Petitgrain, Lemon, Musk</strong>.</p>
+      </div>
+    </section>
+
+    <div class="bottom-cta">
+      <div>
+        <strong>Save multi-oil accords &amp; check IFRA limits offline on iPhone</strong>
+        <div style="font-size:13px;color:var(--muted);">Track oil library costs, scale x0.5–x10 batches, and export printable PDF Bench Cards.</div>
+      </div>
+      <a href="https://apps.apple.com/app/apple-store/id6771569582?pt=127849200&amp;ct=pseo_neroli-blossom-dilution&amp;mt=8" data-store-cta="bottom">Download Perfume Ratio Free</a>
+    </div>
+
+    <footer>
+      <a href="../../index.html">Calculator Home</a> &middot;
+      <a href="../index.html">All 54 Dilution Guides</a> &middot;
+      <a href="../../privacy.html">Privacy</a> &middot;
+      <a href="../../support.html">Support</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var SG = 0.8750;
+      var IFRA_CAP = 15.0000;
+      var vS = document.getElementById('vSlider');
+      var cS = document.getElementById('cSlider');
+      var sS = document.getElementById('sSlider');
+      function recalc() {
+        var vol = parseFloat(vS.value) || 30;
+        var conc = parseFloat(cS.value) || 15;
+        var share = parseFloat(sS.value) || 10;
+        document.getElementById('vOut').textContent = vol.toFixed(0) + ' ml';
+        document.getElementById('cOut').textContent = conc.toFixed(1) + '%';
+        document.getElementById('sOut').textContent = share.toFixed(1) + '%';
+        var oilMl = vol * (conc / 100);
+        var alcMl = Math.max(0, vol - oilMl);
+        var ingMl = oilMl * (share / 100);
+        var ingG = ingMl * SG;
+        var finishedPct = conc * (share / 100);
+        document.getElementById('ingMl').textContent = ingMl.toFixed(2) + ' ml';
+        document.getElementById('ingG').textContent = ingG.toFixed(2) + ' g';
+        document.getElementById('ingDrops').textContent = Math.round(ingMl * 22) + ' drops';
+        document.getElementById('totOil').textContent = oilMl.toFixed(2) + ' ml';
+        document.getElementById('totAlc').textContent = alcMl.toFixed(2) + ' ml';
+        document.getElementById('finPct').textContent = finishedPct.toFixed(2) + '%';
+        var box = document.getElementById('ifraBox');
+        if (IFRA_CAP < 99.9 && finishedPct > IFRA_CAP) {
+          box.className = 'ifra-banner ifra-bad';
+          box.textContent = 'IFRA Cat 4 Exceeded: ' + finishedPct.toFixed(2) + '% in finished product exceeds ' + IFRA_CAP.toFixed(2) + '% dermal ceiling. Lower share or concentration.';
+        } else {
+          box.className = 'ifra-banner ifra-ok';
+          box.textContent = 'IFRA Cat 4 Compliant: ' + finishedPct.toFixed(2) + '% finished dermal level is within reference guidance (' + (IFRA_CAP < 99.9 ? '<= ' + IFRA_CAP.toFixed(2) + '%' : 'check supplier SDS') + ').';
+        }
+      }
+      [vS, cS, sS].forEach(function (el) { el.addEventListener('input', recalc); });
+      recalc();
+
+      var pingMeta = document.querySelector('meta[name="factory-ping-url"]');
+      var pingUrl = (pingMeta && pingMeta.getAttribute('content')) || '/v1/ping';
+      var navLang = (navigator.language || 'en-US');
+      var market = (navLang.split('-')[1] || (navLang.toLowerCase().indexOf('ja') === 0 ? 'JP' : 'US')).toUpperCase().slice(0, 2);
+      var variant = 'pseo_neroli-blossom-dilution';
+      function ping(ev) {
+        var payload = JSON.stringify({ app_slug: 'perfume-ratio', event: ev, market: market, variant: variant });
+        if (navigator.sendBeacon) { navigator.sendBeacon(pingUrl, new Blob([payload], { type: 'application/json' })); }
+      }
+      try {
+        var sk = 'af3_mv_' + variant;
+        if (!sessionStorage.getItem(sk)) { sessionStorage.setItem(sk, '1'); ping('microsite_view'); }
+      } catch (e) {}
+      document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) {
+        a.addEventListener('click', function () { ping('store_click'); });
+      });
+    })();
+  </script>
+</body>
+</html>

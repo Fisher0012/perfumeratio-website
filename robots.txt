@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fisher0012.github.io/perfumeratio-website/sitemap.xml
