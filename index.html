@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="apple-itunes-app" content="app-id=6771569582">
+  <meta name="factory-ping-url" content="/v1/ping">
   <title>Perfume Ratio — Online Fragrance Dilution Calculator &amp; iOS Formula Book</title>
   <meta name="description" content="Free online perfume dilution calculator and iOS DIY perfume formula book. Calculate fragrance oil, perfumer's alcohol, and distilled water ratios for EDC, EDT, EDP, Parfum, and Extrait, plus top/middle/base note allocation.">
   <meta name="keywords" content="perfume dilution calculator, perfume formula book, fragrance ratio calculator, EDT EDP parfum calculator, top middle base note ratio, DIY perfume blending">
@@ -239,7 +240,7 @@
       </li>
       <li>
         <strong>Free + One-Time Pro Unlock</strong>
-        <span>Start free with up to 3 formulas, 20 fragrance oils, and recent version history. One-time Pro unlock removes limits and adds CSV/JSON export, backup import, and full version restore.</span>
+        <span>Start free with 2 lifetime formulas and 20 fragrance oils. One-time $9.99 Pro buyout unlocks unlimited formulas, IFRA Category 4 dermal safety warnings, batch raw-material costing, printable PDF Formula Cards, and CSV/JSON export.</span>
       </li>
     </ul>
 
@@ -427,7 +428,7 @@
           heroLabel: "無料オンライン調香計算機 & iOS レシピ帳",
           tagline: "香料・無水エタノール・精製水の比率とトップ/ミドル/ベース配合を即座に計算。レシピ保存やバッチ倍率は iPhone / iPad で。",
           storeCta: "App Store で入手",
-          storePrice: "無料（3レシピまで）・Pro 買い切り",
+          storePrice: "無料（2レシピまで）・Pro 買い切り",
           calcTitle: "香水希釈・バッチ倍率オンライン計算機",
           calcSub: "登録不要・ブラウザで即計算",
           concLabel: "賦香率（濃度タイプ）",
@@ -476,6 +477,19 @@
       if ((navigator.language || '').toLowerCase().indexOf('ja') === 0 || window.location.hash === '#ja') {
         applyLang('ja');
       }
+
+      var pingMeta = document.querySelector('meta[name="factory-ping-url"]');
+      var pingEndpoint = window.FACTORY_PING_URL || (pingMeta && pingMeta.getAttribute('content')) || '/v1/ping';
+      var navLang = (navigator.language || 'en-US');
+      var market = (navLang.split('-')[1] || (navLang.toLowerCase().indexOf('ja') === 0 ? 'JP' : 'US')).toUpperCase().slice(0, 2);
+      function fireFactoryBeacon(ev) {
+        var body = JSON.stringify({ app_slug: 'perfume-ratio', event: ev, market: market, variant: 'microsite_v1' });
+        if (navigator.sendBeacon) { navigator.sendBeacon(pingEndpoint, new Blob([body], { type: 'application/json' })); }
+      }
+      try { if (!sessionStorage.getItem('af3_mv_perfume')) { sessionStorage.setItem('af3_mv_perfume', '1'); fireFactoryBeacon('microsite_view'); } } catch (e) {}
+      document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (el) {
+        el.addEventListener('click', function () { fireFactoryBeacon('store_click'); });
+      });
     })();
   </script>
 </body>
