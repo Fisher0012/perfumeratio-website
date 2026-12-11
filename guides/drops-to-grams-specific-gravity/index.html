@@ -48,6 +48,12 @@
     .faq-item { border-top: 1px solid var(--border); padding: 14px 0; }
     .faq-item h3 { font-size: 15px; margin-bottom: 6px; color: var(--purple-dark); }
     .faq-item p { font-size: 14px; color: var(--muted); }
+    .rel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    @media (max-width: 580px) { .rel-grid { grid-template-columns: 1fr; } }
+    .rel-link { display: block; padding: 11px 13px; border: 1px solid var(--border); border-radius: 11px; text-decoration: none; color: var(--text); background: var(--bg); }
+    .rel-link:hover { border-color: var(--purple); }
+    .rel-link strong { display: block; font-size: 14px; color: var(--purple-dark); }
+    .rel-link span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
     .bottom-cta { background: var(--purple-light); border: 1px solid #D5C1E2; border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-top: 28px; }
     .bottom-cta a { background: var(--purple); color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 11px; font-weight: 600; font-size: 14px; }
     footer { margin-top: 42px; font-size: 13px; color: #8E8896; text-align: center; }
@@ -117,6 +123,19 @@
         <h3>Which notes pair best with Perfumery Drops-to-Grams &amp; Specific Gravity Chart?</h3>
         <p>As a <strong>Heart note</strong> (Convert tester drop recipes into 0.01g precision scale formulas), Perfumery Drops-to-Grams &amp; Specific Gravity Chart blends seamlessly with <strong>Citrus (~0.85 g/ml), Florals (~0.92 g/ml), Woods/Resins (~1.02 g/ml)</strong>.</p>
       </div>
+    </section>
+
+    <section class="card" lang="ja">
+      <h2 style="margin-top:0;">日本語・調香＆希釈データ（Perfumery Drops-to-Grams &amp; Specific Gravity Chart）</h2>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:10px;">
+        <strong>Perfumery Drops-to-Grams &amp; Specific Gravity Chart</strong>（ミドルノート）の IFRA 第51次改定・カテゴリー4（香水・リーブオン化粧品）参考上限は <strong>仕上がり製品中 25.00% 以下</strong>、20℃における参考比重は <strong>0.900 g/ml</strong> です。スポイトの滴数は粘度により誤差が生じるため、試作レシピの保存や 30ml〜100ml バッチへの拡大時は 0.01g 単位でのグラム換算を推奨します。
+      </p>
+      <a href="https://apps.apple.com/jp/app/apple-store/id6771569582?pt=127849200&amp;ct=pseo_drops-to-grams-specific-gravity_ja&amp;mt=8" style="color:var(--purple-dark);font-size:14px;font-weight:600;text-decoration:none;">App Store（日本）で Perfume Ratio 調香レシピ帳を開く &rarr;</a>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">Related Perfumery &amp; IFRA Dilution Calculators</h2>
+      <div class="rel-grid"><a class="rel-link" href="../roll-on-jojoba-10-percent/index.html"><strong>10ml Roll-On Perfume Oil in Jojoba (15%)</strong><span>Heart Note &middot; 0.865 g/ml</span></a><a class="rel-link" href="../solid-perfume-beeswax-formula/index.html"><strong>Solid Perfume Balm (Beeswax + Jojoba + 20% Oil)</strong><span>Base Note &middot; 0.915 g/ml</span></a><a class="rel-link" href="../edp-vs-extrait-concentration/index.html"><strong>Eau de Parfum (18%) vs Extrait de Parfum (30%)</strong><span>Base Note &middot; 0.910 g/ml</span></a><a class="rel-link" href="../edt-10-percent-summer-spray/index.html"><strong>Eau de Toilette (10% EDT) Crisp Spray Formula</strong><span>Top Note &middot; 0.880 g/ml</span></a><a class="rel-link" href="../soy-wax-8-percent-load/index.html"><strong>Soy Wax 8% Fragrance Load Calculator</strong><span>Heart Note &middot; 0.950 g/ml</span></a></div>
     </section>
 
     <div class="bottom-cta">
