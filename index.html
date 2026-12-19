@@ -21,6 +21,7 @@
   <link rel="canonical" href="https://fisher0012.github.io/perfumeratio-website/">
   <link rel="alternate" hreflang="en" href="https://fisher0012.github.io/perfumeratio-website/">
   <link rel="alternate" hreflang="ja" href="https://fisher0012.github.io/perfumeratio-website/#ja">
+  <link rel="alternate" type="application/rss+xml" title="Perfume Ratio IFRA &amp; Dilution Guides" href="rss.xml">
 
   <script type="application/ld+json">
   {
@@ -118,7 +119,7 @@
       <a href="#ja">日本語ガイド ↓</a>
     </div>
 
-    <a class="badge" id="mainStoreBadge" href="https://apps.apple.com/app/id6771569582">
+    <a class="badge" id="mainStoreBadge" href="https://apps.apple.com/app/id6771569582?ct=web_perfume_home&amp;mt=8">
       <span data-i18n="storeCta">Download on the App Store</span>
       <span class="price" data-i18n="storePrice">Free · Optional Pro Unlock</span>
     </a>
@@ -215,7 +216,7 @@
         </div>
         <div class="calc-cta">
           <span data-i18n="calcCtaText">Want to save per-oil breakdowns, manage your fragrance oil library &amp; export CSV/JSON?</span>
-          <a id="calcCtaLink" href="https://apps.apple.com/app/id6771569582" data-i18n="calcCtaBtn">Save in iOS App</a>
+          <a id="calcCtaLink" href="https://apps.apple.com/app/id6771569582?ct=web_perfume_calc&amp;mt=8" data-i18n="calcCtaBtn">Save in iOS App</a>
         </div>
       </div>
     </section>
@@ -278,7 +279,8 @@
         </li>
       </ul>
       <div class="links" style="margin-top:20px;">
-        <a href="https://apps.apple.com/jp/app/id6771569582">App Store（日本）で見る</a>
+        <a href="https://apps.apple.com/jp/app/id6771569582?ct=web_perfume_ja&amp;mt=8">App Store（日本）で見る</a>
+        <a href="guides/index.html">54種 精油・IFRAガイド</a>
         <a href="support.html">サポート</a>
         <a href="privacy.html">プライバシーポリシー</a>
       </div>
@@ -462,13 +464,14 @@
           var key = el.getAttribute('data-i18n');
           if (dict[key]) el.textContent = dict[key];
         });
-        var storeUrl = lang === 'ja'
+        var isJa = lang === 'ja';
+        var baseUrl = isJa
           ? 'https://apps.apple.com/jp/app/id6771569582'
           : 'https://apps.apple.com/app/id6771569582';
         var mainBadge = document.getElementById('mainStoreBadge');
         var ctaLink = document.getElementById('calcCtaLink');
-        if (mainBadge) mainBadge.href = storeUrl;
-        if (ctaLink) ctaLink.href = storeUrl;
+        if (mainBadge) mainBadge.href = baseUrl + '?ct=web_perfume_home&mt=8';
+        if (ctaLink) ctaLink.href = baseUrl + '?ct=web_perfume_calc&mt=8';
         document.getElementById('langEnBtn').classList.toggle('active', lang === 'en');
         document.getElementById('langJaBtn').classList.toggle('active', lang === 'ja');
       }
