@@ -88,6 +88,15 @@
     .res-metric .k { font-size: 12px; color: var(--muted); }
     .res-metric .v { font-size: 20px; font-weight: 700; color: var(--purple-dark); }
     .res-notes { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--purple-dark); padding-top: 10px; border-top: 1px solid #DECDE8; }
+    .ifra-alert { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 500; display: none; }
+    .ifra-alert.warn-box { background: #FFF4E5; border: 1px solid #F59E0B; color: #92400E; display: block; }
+    .ifra-alert.ok-box { background: #ECFDF5; border: 1px solid #10B981; color: #065F46; display: block; }
+    .pro-compare { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 560px) { .pro-compare { grid-template-columns: 1fr; } }
+    .compare-col { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; font-size: 13px; }
+    .compare-col.pro { border-color: var(--purple); background: #FDFBFE; }
+    .compare-col strong { display: block; font-size: 14px; margin-bottom: 6px; color: var(--purple-dark); }
+    .compare-col ul { list-style: none; color: var(--muted); line-height: 1.65; }
     .calc-cta { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: #3A2248; }
     .calc-cta a { background: var(--purple); color: #fff; text-decoration: none; font-weight: 600; padding: 8px 14px; border-radius: 9px; }
     .features { list-style: none; }
@@ -121,13 +130,13 @@
 
     <a class="badge" id="mainStoreBadge" href="https://apps.apple.com/app/id6771569582?ct=web_perfume_home&amp;mt=8">
       <span data-i18n="storeCta">Download on the App Store</span>
-      <span class="price" data-i18n="storePrice">Free · Optional Pro Unlock</span>
+      <span class="price" data-i18n="storePrice">Free (2 Formulas) · $9.99 Pro</span>
     </a>
 
     <section class="calc-card" aria-label="Online Perfume Dilution Calculator">
       <div class="calc-head">
-        <h2 data-i18n="calcTitle">Perfume Dilution &amp; Batch Calculator</h2>
-        <span class="calc-sub" data-i18n="calcSub">Instant browser tool · No signup</span>
+        <h2 data-i18n="calcTitle">Perfume Dilution, Grams &amp; IFRA Calculator</h2>
+        <span class="calc-sub" data-i18n="calcSub">Instant browser tool · 0.01g specific gravity · No signup</span>
       </div>
 
       <div class="group">
@@ -176,6 +185,25 @@
       </div>
 
       <div class="group">
+        <div class="group-label">
+          <span data-i18n="sgPresetLabel">Material Specific Gravity (g/ml) &amp; IFRA Cat.4 Quick Check</span>
+          <span id="sgOut">0.900 g/ml</span>
+        </div>
+        <div class="chip-row" id="sgChips" style="margin-bottom:8px;">
+          <button type="button" class="chip active" data-sg="0.900" data-ifra="25" data-name="blend">Standard Blend<small>0.900 g/ml</small></button>
+          <button type="button" class="chip" data-sg="0.880" data-ifra="0.40" data-name="bergamot_exp">Bergamot Exp.<small>0.880 · IFRA 0.4%</small></button>
+          <button type="button" class="chip" data-sg="0.878" data-ifra="15.0" data-name="bergamot_fcf">Bergamot FCF<small>0.878 · IFRA 15%</small></button>
+          <button type="button" class="chip" data-sg="0.995" data-ifra="20.0" data-name="vetiver">Vetiver Base<small>0.995 · IFRA 20%</small></button>
+          <button type="button" class="chip" data-sg="1.060" data-ifra="8.0" data-name="benzoin">Benzoin Resin<small>1.060 · IFRA 8%</small></button>
+          <button type="button" class="chip" data-sg="0.950" data-ifra="10.0" data-conc-set="8" data-water-set="0" data-name="soy464">464 Soy Wax<small>8% Wax Load</small></button>
+        </div>
+        <div class="input-box" style="max-width:260px;">
+          <input id="sgInput" type="number" min="0.700" max="1.300" step="0.001" value="0.900" aria-label="Specific gravity in g/ml">
+          <span data-i18n="sgUnit">g/ml (20&deg;C)</span>
+        </div>
+      </div>
+
+      <div class="group">
         <div class="group-label"><span data-i18n="pyramidLabel">Top / Middle / Base Note Pyramid</span></div>
         <div class="note-slider">
           <span><i class="note-dot" style="background:#eab308"></i><span data-i18n="topLabel">Top</span></span>
@@ -203,20 +231,40 @@
 
       <div class="results-box">
         <div class="res-grid">
-          <div class="res-metric"><div class="k" data-i18n="resAlc">Perfumer's Alcohol</div><div class="v" id="alcRes">23.10 ml</div></div>
-          <div class="res-metric"><div class="k" data-i18n="resOil">Fragrance Oil</div><div class="v" id="oilRes">5.40 ml</div></div>
-          <div class="res-metric"><div class="k" data-i18n="resWat">Distilled Water</div><div class="v" id="watRes">1.50 ml</div></div>
+          <div class="res-metric"><div class="k" data-i18n="resAlc">Perfumer's Alcohol</div><div class="v" id="alcRes">23.10 ml</div><div class="k" id="alcGrams" style="margin-top:2px;">18.23 g (0.789 g/ml)</div></div>
+          <div class="res-metric"><div class="k" data-i18n="resOil">Fragrance Oil</div><div class="v" id="oilRes">5.40 ml</div><div class="k" id="oilGrams" style="margin-top:2px;">4.86 g (0.900 g/ml)</div></div>
+          <div class="res-metric"><div class="k" data-i18n="resWat">Distilled Water</div><div class="v" id="watRes">1.50 ml</div><div class="k" id="watGrams" style="margin-top:2px;">1.50 g (1.000 g/ml)</div></div>
         </div>
         <div class="res-notes">
           <span><span data-i18n="resTop">Top Notes</span>: <strong id="topMl">1.62 ml</strong></span>
           <span><span data-i18n="resMid">Middle Notes</span>: <strong id="midMl">2.70 ml</strong></span>
           <span><span data-i18n="resBase">Base Notes</span>: <strong id="baseMl">1.08 ml</strong></span>
-          <span><span data-i18n="resTot">Batch Total</span>: <strong id="totMl">30.00 ml</strong></span>
+          <span><span data-i18n="resTot">Batch Total</span>: <strong id="totMl">30.00 ml (24.59 g)</strong></span>
           <span><span data-i18n="resDrops">Oil Drops (~20/ml)</span>: <strong id="oilDrops">108</strong></span>
         </div>
+        <div id="ifraAlert" class="ifra-alert"></div>
         <div class="calc-cta">
-          <span data-i18n="calcCtaText">Want to save per-oil breakdowns, manage your fragrance oil library &amp; export CSV/JSON?</span>
-          <a id="calcCtaLink" href="https://apps.apple.com/app/id6771569582?ct=web_perfume_calc&amp;mt=8" data-i18n="calcCtaBtn">Save in iOS App</a>
+          <span data-i18n="calcCtaText">Save per-oil 0.01g weights, check 50+ IFRA Cat.4 limits, calculate bottle COGS &amp; export PDF Formula Cards offline.</span>
+          <a id="calcCtaLink" href="https://apps.apple.com/app/id6771569582?ct=web_perfume_calc&amp;mt=8" data-i18n="calcCtaBtn">Get Perfume Ratio Free</a>
+        </div>
+      </div>
+
+      <div class="pro-compare">
+        <div class="compare-col">
+          <strong data-i18n="cmpWebTitle">Online Quick Calc (Free)</strong>
+          <ul>
+            <li data-i18n="cmpWeb1">&bull; Single-oil ml &amp; gram scaling</li>
+            <li data-i18n="cmpWeb2">&bull; 54 essential oil &amp; wax guides</li>
+            <li data-i18n="cmpWeb3">&bull; Temporary browser session only</li>
+          </ul>
+        </div>
+        <div class="compare-col pro">
+          <strong data-i18n="cmpAppTitle">Perfume Ratio iOS ($9.99 One-Time Pro)</strong>
+          <ul>
+            <li data-i18n="cmpApp1">&bull; Unlimited multi-oil formulas (2 free forever)</li>
+            <li data-i18n="cmpApp2">&bull; Auto IFRA Cat.4 safety + per-bottle COGS</li>
+            <li data-i18n="cmpApp3">&bull; Printable PDF Formula Cards + CSV/JSON backup</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -298,7 +346,12 @@
       var topSlider = document.getElementById('topSlider');
       var midSlider = document.getElementById('midSlider');
       var baseSlider = document.getElementById('baseSlider');
+      var sgInput = document.getElementById('sgInput');
+      var sgOut = document.getElementById('sgOut');
+      var ifraAlert = document.getElementById('ifraAlert');
       var scale = 1;
+      var activeIfraCap = 25.0;
+      var currentLang = 'en';
 
       function setActive(containerId, selectorFn) {
         var btns = document.getElementById(containerId).querySelectorAll('.chip');
@@ -329,15 +382,38 @@
         var oilVol = totalVol * (conc / 100);
         var waterVol = totalVol * (waterPct / 100);
         var alcVol = Math.max(0, totalVol - oilVol - waterVol);
+        var sg = Math.max(0.5, Math.min(1.5, parseFloat(sgInput.value) || 0.900));
+        var alcG = alcVol * 0.789;
+        var oilG = oilVol * sg;
+        var watG = waterVol * 1.000;
+        var totG = alcG + oilG + watG;
 
+        sgOut.textContent = sg.toFixed(3) + ' g/ml';
         document.getElementById('alcRes').textContent = alcVol.toFixed(2) + ' ml';
         document.getElementById('oilRes').textContent = oilVol.toFixed(2) + ' ml';
         document.getElementById('watRes').textContent = waterVol.toFixed(2) + ' ml';
-        document.getElementById('totMl').textContent = totalVol.toFixed(2) + ' ml';
+        document.getElementById('alcGrams').textContent = alcG.toFixed(2) + ' g (0.789 g/ml)';
+        document.getElementById('oilGrams').textContent = oilG.toFixed(2) + ' g (' + sg.toFixed(3) + ' g/ml)';
+        document.getElementById('watGrams').textContent = watG.toFixed(2) + ' g (1.000 g/ml)';
+        document.getElementById('totMl').textContent = totalVol.toFixed(2) + ' ml (' + totG.toFixed(2) + ' g)';
         document.getElementById('topMl').textContent = (oilVol * (topPct / 100)).toFixed(2) + ' ml';
         document.getElementById('midMl').textContent = (oilVol * (midPct / 100)).toFixed(2) + ' ml';
         document.getElementById('baseMl').textContent = (oilVol * (basePct / 100)).toFixed(2) + ' ml';
         document.getElementById('oilDrops').textContent = Math.round(oilVol * 20).toLocaleString();
+
+        var maxSafeOilMl = totalVol * (activeIfraCap / 100);
+        var maxSafeOilG = maxSafeOilMl * sg;
+        if (conc > activeIfraCap + 0.001) {
+          ifraAlert.className = 'ifra-alert warn-box';
+          ifraAlert.textContent = currentLang === 'ja'
+            ? 'IFRA 第4類上限警告：賦香率 ' + conc.toFixed(1) + '% は選択原料の上限 ' + activeIfraCap.toFixed(2) + '% を超過（安全最大量 ' + maxSafeOilMl.toFixed(2) + ' ml / ' + maxSafeOilG.toFixed(2) + ' g）。'
+            : 'IFRA Cat.4 Alert: ' + conc.toFixed(1) + '% exceeds this material\'s ' + activeIfraCap.toFixed(2) + '% leave-on cap (max ' + maxSafeOilMl.toFixed(2) + ' ml / ' + maxSafeOilG.toFixed(2) + ' g in ' + totalVol.toFixed(0) + ' ml batch).';
+        } else {
+          ifraAlert.className = 'ifra-alert ok-box';
+          ifraAlert.textContent = currentLang === 'ja'
+            ? 'IFRA 第4類適合：選択原料の上限 ' + activeIfraCap.toFixed(2) + '% 以内です（安全最大量 ' + maxSafeOilG.toFixed(2) + ' g）。'
+            : 'IFRA Cat.4 OK: Within ' + activeIfraCap.toFixed(2) + '% limit (max ' + maxSafeOilMl.toFixed(2) + ' ml / ' + maxSafeOilG.toFixed(2) + ' g safe in batch).';
+        }
       }
 
       document.getElementById('concChips').addEventListener('click', function (e) {
@@ -378,6 +454,29 @@
         render();
       });
 
+      document.getElementById('sgChips').addEventListener('click', function (e) {
+        var btn = e.target.closest('.chip');
+        if (!btn) return;
+        sgInput.value = btn.getAttribute('data-sg') || '0.900';
+        activeIfraCap = parseFloat(btn.getAttribute('data-ifra')) || 25.0;
+        var concOverride = btn.getAttribute('data-conc-set');
+        var waterOverride = btn.getAttribute('data-water-set');
+        if (concOverride !== null) {
+          concSlider.value = concOverride;
+          setActive('concChips', function () { return false; });
+        }
+        if (waterOverride !== null) {
+          waterInput.value = waterOverride;
+        }
+        setActive('sgChips', function (b) { return b === btn; });
+        render();
+      });
+
+      sgInput.addEventListener('input', function () {
+        setActive('sgChips', function () { return false; });
+        render();
+      });
+
       document.getElementById('pyramidPresets').addEventListener('click', function (e) {
         var btn = e.target.closest('.chip');
         if (!btn) return;
@@ -403,9 +502,11 @@
           heroLabel: "Online Calculator & iOS Formula Book",
           tagline: "Calculate fragrance oil, alcohol, and water volumes instantly — then save formulas and scale batches offline on iPhone & iPad.",
           storeCta: "Download on the App Store",
-          storePrice: "Free · Optional Pro Unlock",
-          calcTitle: "Perfume Dilution & Batch Calculator",
-          calcSub: "Instant browser tool · No signup",
+          storePrice: "Free (2 Formulas) · $9.99 Pro",
+          calcTitle: "Perfume Dilution, Grams & IFRA Calculator",
+          calcSub: "Instant browser tool · 0.01g specific gravity · No signup",
+          sgPresetLabel: "Material Specific Gravity (g/ml) & IFRA Cat.4 Quick Check",
+          sgUnit: "g/ml (20°C)",
           concLabel: "Concentration Type",
           volLabel: "Total Batch Volume",
           waterScaleLabel: "Distilled Water & Scale",
@@ -424,16 +525,26 @@
           resBase: "Base Notes",
           resTot: "Batch Total",
           resDrops: "Oil Drops (~20/ml)",
-          calcCtaText: "Want to save per-oil breakdowns, manage your fragrance oil library & export CSV/JSON?",
-          calcCtaBtn: "Save in iOS App"
+          calcCtaText: "Save per-oil 0.01g weights, check 50+ IFRA Cat.4 limits, calculate bottle COGS & export PDF Formula Cards offline.",
+          calcCtaBtn: "Get Perfume Ratio Free",
+          cmpWebTitle: "Online Quick Calc (Free)",
+          cmpWeb1: "• Single-oil ml & gram scaling",
+          cmpWeb2: "• 54 essential oil & wax guides",
+          cmpWeb3: "• Temporary browser session only",
+          cmpAppTitle: "Perfume Ratio iOS ($9.99 One-Time Pro)",
+          cmpApp1: "• Unlimited multi-oil formulas (2 free forever)",
+          cmpApp2: "• Auto IFRA Cat.4 safety + per-bottle COGS",
+          cmpApp3: "• Printable PDF Formula Cards + CSV/JSON backup"
         },
         ja: {
           heroLabel: "無料オンライン調香計算機 & iOS レシピ帳",
           tagline: "香料・無水エタノール・精製水の比率とトップ/ミドル/ベース配合を即座に計算。レシピ保存やバッチ倍率は iPhone / iPad で。",
           storeCta: "App Store で入手",
-          storePrice: "無料（2レシピまで）・Pro 買い切り",
-          calcTitle: "香水希釈・バッチ倍率オンライン計算機",
-          calcSub: "登録不要・ブラウザで即計算",
+          storePrice: "2レシピ無料 · Pro 買い切り",
+          calcTitle: "香水希釈・グラム換算 & IFRA 安全計算機",
+          calcSub: "登録不要 · 0.01g 比重換算 · ブラウザで即計算",
+          sgPresetLabel: "香料の比重 (g/ml) & IFRA 第4類上限クイック判定",
+          sgUnit: "g/ml (20°C)",
           concLabel: "賦香率（濃度タイプ）",
           volLabel: "合計バッチ容量",
           waterScaleLabel: "精製水割合 & バッチ倍率",
@@ -452,19 +563,28 @@
           resBase: "ベースノート",
           resTot: "バッチ総量",
           resDrops: "香料滴数（約20滴/ml）",
-          calcCtaText: "香料別の ml 配分保存・香料ライブラリ・CSV/JSON 書き出しは iOS アプリで。",
-          calcCtaBtn: "iPhone で保存する"
+          calcCtaText: "0.01g グラム保存・IFRA 第4類安全警告・バッチ原価試算・PDF カード書き出しは iOS アプリで。",
+          calcCtaBtn: "iPhone で無料入手",
+          cmpWebTitle: "Web 簡易計算機（無料）",
+          cmpWeb1: "• 単一香料の ml / グラム換算",
+          cmpWeb2: "• 54種の精油・キャンドル比率ガイド",
+          cmpWeb3: "• ブラウザ単発計算のみ（保存不可）",
+          cmpAppTitle: "Perfume Ratio iOS（Pro 買い切り）",
+          cmpApp1: "• 複数香料の配合レシピ無制限保存（2件無料）",
+          cmpApp2: "• IFRA 第4類安全警告 + 1本あたり原価自動試算",
+          cmpApp3: "• 印刷用 PDF レシピカード & CSV/JSON バックアップ"
         }
       };
 
       function applyLang(lang) {
-        var dict = i18n[lang] || i18n.en;
-        document.documentElement.lang = lang === 'ja' ? 'ja' : 'en';
+        currentLang = lang === 'ja' ? 'ja' : 'en';
+        var dict = i18n[currentLang];
+        document.documentElement.lang = currentLang;
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
           var key = el.getAttribute('data-i18n');
           if (dict[key]) el.textContent = dict[key];
         });
-        var isJa = lang === 'ja';
+        var isJa = currentLang === 'ja';
         var baseUrl = isJa
           ? 'https://apps.apple.com/jp/app/id6771569582'
           : 'https://apps.apple.com/app/id6771569582';
@@ -472,8 +592,9 @@
         var ctaLink = document.getElementById('calcCtaLink');
         if (mainBadge) mainBadge.href = baseUrl + '?ct=web_perfume_home&mt=8';
         if (ctaLink) ctaLink.href = baseUrl + '?ct=web_perfume_calc&mt=8';
-        document.getElementById('langEnBtn').classList.toggle('active', lang === 'en');
-        document.getElementById('langJaBtn').classList.toggle('active', lang === 'ja');
+        document.getElementById('langEnBtn').classList.toggle('active', currentLang === 'en');
+        document.getElementById('langJaBtn').classList.toggle('active', currentLang === 'ja');
+        render();
       }
 
       document.getElementById('langEnBtn').addEventListener('click', function () { applyLang('en'); });
