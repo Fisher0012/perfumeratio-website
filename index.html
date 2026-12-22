@@ -128,9 +128,9 @@
       <a href="#ja">日本語ガイド ↓</a>
     </div>
 
-    <a class="badge" id="mainStoreBadge" href="https://apps.apple.com/app/id6771569582?ct=web_perfume_home&amp;mt=8">
+    <a class="badge" id="mainStoreBadge" href="https://apps.apple.com/app/apple-store/id6771569582?pt=127849200&amp;ct=web_perfume_home&amp;mt=8">
       <span data-i18n="storeCta">Download on the App Store</span>
-      <span class="price" data-i18n="storePrice">Free (2 Formulas) · $9.99 Pro</span>
+      <span class="price" data-i18n="storePrice">Free (2 Formulas) · $9.99 One-Time Pro</span>
     </a>
 
     <section class="calc-card" aria-label="Online Perfume Dilution Calculator">
@@ -243,9 +243,33 @@
           <span><span data-i18n="resDrops">Oil Drops (~20/ml)</span>: <strong id="oilDrops">108</strong></span>
         </div>
         <div id="ifraAlert" class="ifra-alert"></div>
+        <div class="row-2" style="margin-top:12px;">
+          <div class="input-box" style="background:#fff;">
+            <span data-i18n="cogsOilLabel" style="white-space:nowrap;">Oil $/ml</span>
+            <input id="oilCostInput" type="number" min="0" max="500" step="0.05" value="0.85" aria-label="Fragrance oil cost per ml">
+          </div>
+          <div class="input-box" style="background:#fff;">
+            <span data-i18n="cogsAlcLabel" style="white-space:nowrap;">Alcohol $/100ml</span>
+            <input id="alcCostInput" type="number" min="0" max="500" step="0.1" value="2.40" aria-label="Perfumer alcohol cost per 100ml">
+          </div>
+        </div>
+        <div class="res-notes" style="margin-top:10px;font-variant-numeric:tabular-nums;">
+          <span><span data-i18n="resCogsTotal">Est. Raw Material Cost</span>: <strong id="cogsTotal">$5.14</strong></span>
+          <span><span data-i18n="resCogsBottle">Cost / 30ml Unit</span>: <strong id="cogsUnit">$5.14</strong></span>
+        </div>
         <div class="calc-cta">
           <span data-i18n="calcCtaText">Save per-oil 0.01g weights, check 50+ IFRA Cat.4 limits, calculate bottle COGS &amp; export PDF Formula Cards offline.</span>
-          <a id="calcCtaLink" href="https://apps.apple.com/app/id6771569582?ct=web_perfume_calc&amp;mt=8" data-i18n="calcCtaBtn">Get Perfume Ratio Free</a>
+          <a id="calcCtaLink" href="https://apps.apple.com/app/apple-store/id6771569582?pt=127849200&amp;ct=web_perfume_calc&amp;mt=8" data-i18n="calcCtaBtn">Get Perfume Ratio Free</a>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div class="group-label" style="margin-bottom:8px;"><span data-i18n="popularGuidesLabel">Popular IFRA, Specific Gravity &amp; Candle Load Calculators</span></div>
+        <div class="chip-row">
+          <a class="chip" href="guides/bergamot-expressed-ifra/index.html" style="text-decoration:none;" data-i18n="guideBergamot">Bergamot 0.40% IFRA</a>
+          <a class="chip" href="guides/soy-wax-8-percent-load/index.html" style="text-decoration:none;" data-i18n="guideSoy">464 Soy Wax 8% Load</a>
+          <a class="chip" href="guides/drops-to-grams-specific-gravity/index.html" style="text-decoration:none;" data-i18n="guideDrops">Drops to Grams (g/ml)</a>
+          <a class="chip" href="guides/edp-vs-extrait-concentration/index.html" style="text-decoration:none;" data-i18n="guideEdp">EDP 18% vs Extrait 30%</a>
         </div>
       </div>
 
@@ -327,7 +351,7 @@
         </li>
       </ul>
       <div class="links" style="margin-top:20px;">
-        <a href="https://apps.apple.com/jp/app/id6771569582?ct=web_perfume_ja&amp;mt=8">App Store（日本）で見る</a>
+        <a href="https://apps.apple.com/jp/app/apple-store/id6771569582?pt=127849200&amp;ct=web_perfume_ja&amp;mt=8">App Store（日本）で見る</a>
         <a href="guides/index.html">54種 精油・IFRAガイド</a>
         <a href="support.html">サポート</a>
         <a href="privacy.html">プライバシーポリシー</a>
@@ -348,6 +372,8 @@
       var baseSlider = document.getElementById('baseSlider');
       var sgInput = document.getElementById('sgInput');
       var sgOut = document.getElementById('sgOut');
+      var oilCostInput = document.getElementById('oilCostInput');
+      var alcCostInput = document.getElementById('alcCostInput');
       var ifraAlert = document.getElementById('ifraAlert');
       var scale = 1;
       var activeIfraCap = 25.0;
@@ -400,6 +426,15 @@
         document.getElementById('midMl').textContent = (oilVol * (midPct / 100)).toFixed(2) + ' ml';
         document.getElementById('baseMl').textContent = (oilVol * (basePct / 100)).toFixed(2) + ' ml';
         document.getElementById('oilDrops').textContent = Math.round(oilVol * 20).toLocaleString();
+
+        var oilUnitCost = Math.max(0, parseFloat(oilCostInput.value) || 0);
+        var alcUnitCost = Math.max(0, parseFloat(alcCostInput.value) || 0);
+        var rawCost = (oilVol * oilUnitCost) + ((alcVol / 100) * alcUnitCost);
+        var curSym = currentLang === 'ja' ? '¥' : '$';
+        var fx = currentLang === 'ja' ? 150 : 1;
+        var unitScale = baseVol > 0 ? (rawCost / Math.max(1, scale)) : rawCost;
+        document.getElementById('cogsTotal').textContent = curSym + (currentLang === 'ja' ? Math.round(rawCost * fx).toLocaleString() : rawCost.toFixed(2));
+        document.getElementById('cogsUnit').textContent = curSym + (currentLang === 'ja' ? Math.round(unitScale * fx).toLocaleString() : unitScale.toFixed(2));
 
         var maxSafeOilMl = totalVol * (activeIfraCap / 100);
         var maxSafeOilG = maxSafeOilMl * sg;
@@ -477,6 +512,9 @@
         render();
       });
 
+      oilCostInput.addEventListener('input', render);
+      alcCostInput.addEventListener('input', render);
+
       document.getElementById('pyramidPresets').addEventListener('click', function (e) {
         var btn = e.target.closest('.chip');
         if (!btn) return;
@@ -502,11 +540,20 @@
           heroLabel: "Online Calculator & iOS Formula Book",
           tagline: "Calculate fragrance oil, alcohol, and water volumes instantly — then save formulas and scale batches offline on iPhone & iPad.",
           storeCta: "Download on the App Store",
-          storePrice: "Free (2 Formulas) · $9.99 Pro",
+          storePrice: "Free (2 Formulas) · $9.99 One-Time Pro",
           calcTitle: "Perfume Dilution, Grams & IFRA Calculator",
           calcSub: "Instant browser tool · 0.01g specific gravity · No signup",
           sgPresetLabel: "Material Specific Gravity (g/ml) & IFRA Cat.4 Quick Check",
           sgUnit: "g/ml (20°C)",
+          cogsOilLabel: "Oil $/ml",
+          cogsAlcLabel: "Alcohol $/100ml",
+          resCogsTotal: "Est. Raw Material Cost",
+          resCogsBottle: "Cost / Unit",
+          popularGuidesLabel: "Popular IFRA, Specific Gravity & Candle Load Calculators",
+          guideBergamot: "Bergamot 0.40% IFRA",
+          guideSoy: "464 Soy Wax 8% Load",
+          guideDrops: "Drops to Grams (g/ml)",
+          guideEdp: "EDP 18% vs Extrait 30%",
           concLabel: "Concentration Type",
           volLabel: "Total Batch Volume",
           waterScaleLabel: "Distilled Water & Scale",
@@ -545,6 +592,15 @@
           calcSub: "登録不要 · 0.01g 比重換算 · ブラウザで即計算",
           sgPresetLabel: "香料の比重 (g/ml) & IFRA 第4類上限クイック判定",
           sgUnit: "g/ml (20°C)",
+          cogsOilLabel: "香料 $/ml",
+          cogsAlcLabel: "無水エタノール $/100ml",
+          resCogsTotal: "概算原料原価",
+          resCogsBottle: "1本あたり原価",
+          popularGuidesLabel: "人気の IFRA・比重換算・キャンドル配合ガイド",
+          guideBergamot: "ベルガモット 0.40% 上限",
+          guideSoy: "ソイワックス 8% 配合",
+          guideDrops: "滴数↔グラム換算表",
+          guideEdp: "EDP 18% vs Extrait 30%",
           concLabel: "賦香率（濃度タイプ）",
           volLabel: "合計バッチ容量",
           waterScaleLabel: "精製水割合 & バッチ倍率",
@@ -586,12 +642,12 @@
         });
         var isJa = currentLang === 'ja';
         var baseUrl = isJa
-          ? 'https://apps.apple.com/jp/app/id6771569582'
-          : 'https://apps.apple.com/app/id6771569582';
+          ? 'https://apps.apple.com/jp/app/apple-store/id6771569582'
+          : 'https://apps.apple.com/app/apple-store/id6771569582';
         var mainBadge = document.getElementById('mainStoreBadge');
         var ctaLink = document.getElementById('calcCtaLink');
-        if (mainBadge) mainBadge.href = baseUrl + '?ct=web_perfume_home&mt=8';
-        if (ctaLink) ctaLink.href = baseUrl + '?ct=web_perfume_calc&mt=8';
+        if (mainBadge) mainBadge.href = baseUrl + '?pt=127849200&ct=web_perfume_home&mt=8';
+        if (ctaLink) ctaLink.href = baseUrl + '?pt=127849200&ct=web_perfume_calc&mt=8';
         document.getElementById('langEnBtn').classList.toggle('active', currentLang === 'en');
         document.getElementById('langJaBtn').classList.toggle('active', currentLang === 'ja');
         render();
