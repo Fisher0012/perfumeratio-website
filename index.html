@@ -133,7 +133,13 @@
       <span class="price" data-i18n="storePrice">Free (2 Formulas) · $9.99 One-Time Pro</span>
     </a>
 
-    <section class="calc-card" aria-label="Online Perfume Dilution Calculator">
+    <div class="chip-row" style="margin:-20px 0 28px;">
+      <a class="chip" href="#calc-section" style="text-decoration:none;" data-i18n="navCalc">Dilution &amp; IFRA Calc</a>
+      <a class="chip" href="guides/index.html" style="text-decoration:none;" data-i18n="navGuides">54 Essential Oil &amp; Wax Guides</a>
+      <a class="chip" href="#compare-section" style="text-decoration:none;" data-i18n="navCompare">Free vs Pro ($9.99)</a>
+    </div>
+
+    <section class="calc-card" id="calc-section" aria-label="Online Perfume Dilution Calculator">
       <div class="calc-head">
         <h2 data-i18n="calcTitle">Perfume Dilution, Grams &amp; IFRA Calculator</h2>
         <span class="calc-sub" data-i18n="calcSub">Instant browser tool · 0.01g specific gravity · No signup</span>
@@ -259,7 +265,10 @@
         </div>
         <div class="calc-cta">
           <span data-i18n="calcCtaText">Save per-oil 0.01g weights, check 50+ IFRA Cat.4 limits, calculate bottle COGS &amp; export PDF Formula Cards offline.</span>
-          <a id="calcCtaLink" href="https://apps.apple.com/app/apple-store/id6771569582?pt=127849200&amp;ct=web_perfume_calc&amp;mt=8" data-i18n="calcCtaBtn">Get Perfume Ratio Free</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" id="copyFormulaBtn" class="chip" style="background:#fff;" data-i18n="copyBtn">Copy Batch Sheet</button>
+            <a id="calcCtaLink" href="https://apps.apple.com/app/apple-store/id6771569582?pt=127849200&amp;ct=web_perfume_calc&amp;mt=8" data-i18n="calcCtaBtn">Get Perfume Ratio Free</a>
+          </div>
         </div>
       </div>
 
@@ -273,7 +282,7 @@
         </div>
       </div>
 
-      <div class="pro-compare">
+      <div class="pro-compare" id="compare-section">
         <div class="compare-col">
           <strong data-i18n="cmpWebTitle">Online Quick Calc (Free)</strong>
           <ul>
@@ -293,31 +302,31 @@
       </div>
     </section>
 
-    <h2>iOS Formula Book Features</h2>
+    <h2 data-i18n="featHeading">iOS Formula Book Features</h2>
     <ul class="features">
       <li>
-        <strong>Savable Formula Book &amp; Oil Library</strong>
-        <span>Save formulas with typed fragrance oils, Latin names, and suppliers for quick reuse across blends.</span>
+        <strong data-i18n="feat1Title">Savable Formula Book &amp; Oil Library</strong>
+        <span data-i18n="feat1Desc">Save formulas with typed fragrance oils, Latin names, and suppliers for quick reuse across blends.</span>
       </li>
       <li>
-        <strong>5 Concentration Types</strong>
-        <span>Eau de Cologne (2-5%), Eau de Toilette (5-15%), Eau de Parfum (15-20%), Parfum (20-30%), and Extrait (30-40%).</span>
+        <strong data-i18n="feat2Title">5 Concentration Types</strong>
+        <span data-i18n="feat2Desc">Eau de Cologne (2-5%), Eau de Toilette (5-15%), Eau de Parfum (15-20%), Parfum (20-30%), and Extrait (30-40%).</span>
       </li>
       <li>
-        <strong>Version History &amp; Restore</strong>
-        <span>Automatic snapshots when you revise a formula so you can compare trials and restore previous ratios anytime.</span>
+        <strong data-i18n="feat3Title">Version History &amp; Restore</strong>
+        <span data-i18n="feat3Desc">Automatic snapshots when you revise a formula so you can compare trials and restore previous ratios anytime.</span>
       </li>
       <li>
-        <strong>Batch Scaling &amp; Per-Oil Breakdown</strong>
-        <span>Scale from &times;0.5 tester vials to &times;10 production batches with exact ml per oil, color-coded by note layer.</span>
+        <strong data-i18n="feat4Title">Batch Scaling &amp; Per-Oil Breakdown</strong>
+        <span data-i18n="feat4Desc">Scale from &times;0.5 tester vials to &times;10 production batches with exact ml per oil, color-coded by note layer.</span>
       </li>
       <li>
-        <strong>Free + One-Time Pro Unlock</strong>
-        <span>Start free with 2 lifetime formulas and 20 fragrance oils. One-time $9.99 Pro buyout unlocks unlimited formulas, IFRA Category 4 dermal safety warnings, batch raw-material costing, printable PDF Formula Cards, and CSV/JSON export.</span>
+        <strong data-i18n="feat5Title">Free + One-Time Pro Unlock</strong>
+        <span data-i18n="feat5Desc">Start free with 2 lifetime formulas and 20 fragrance oils. One-time $9.99 Pro buyout unlocks unlimited formulas, IFRA Category 4 dermal safety warnings, batch raw-material costing, printable PDF Formula Cards, and CSV/JSON export.</span>
       </li>
     </ul>
 
-    <h2>Concentration Types</h2>
+    <h2 data-i18n="concHeading">Concentration Types</h2>
     <div class="tag-grid">
       <span class="tag">EDC 2-5%</span>
       <span class="tag">EDT 5-15%</span>
@@ -327,8 +336,8 @@
     </div>
 
     <div class="highlight">
-      <p><strong>100% offline. No ads. No account. No data collection.</strong><br>
-      Your formulas and oil library stay on your iPhone or iPad. Nothing leaves your device.</p>
+      <p><strong data-i18n="trustTitle">100% offline. No ads. No account. No data collection.</strong><br>
+      <span data-i18n="trustDesc">Your formulas and oil library stay on your iPhone or iPad. Nothing leaves your device.</span></p>
     </div>
 
     <div class="links">
@@ -548,7 +557,26 @@
           cogsOilLabel: "Oil $/ml",
           cogsAlcLabel: "Alcohol $/100ml",
           resCogsTotal: "Est. Raw Material Cost",
-          resCogsBottle: "Cost / Unit",
+          resCogsBottle: "Cost / Bottle",
+          navCalc: "Dilution & IFRA Calc",
+          navGuides: "54 Essential Oil & Wax Guides",
+          navCompare: "Free vs Pro ($9.99)",
+          copyBtn: "Copy Batch Sheet",
+          copiedBtn: "Copied!",
+          featHeading: "iOS Formula Book Features",
+          feat1Title: "Savable Formula Book & Oil Library",
+          feat1Desc: "Save formulas with typed fragrance oils, Latin names, and suppliers for quick reuse across blends.",
+          feat2Title: "5 Concentration Types",
+          feat2Desc: "Eau de Cologne (2-5%), Eau de Toilette (5-15%), Eau de Parfum (15-20%), Parfum (20-30%), and Extrait (30-40%).",
+          feat3Title: "Version History & Restore",
+          feat3Desc: "Automatic snapshots when you revise a formula so you can compare trials and restore previous ratios anytime.",
+          feat4Title: "Batch Scaling & Per-Oil Breakdown",
+          feat4Desc: "Scale from ×0.5 tester vials to ×10 production batches with exact ml per oil, color-coded by note layer.",
+          feat5Title: "Free + One-Time Pro Unlock",
+          feat5Desc: "Start free with 2 lifetime formulas and 20 fragrance oils. One-time $9.99 Pro buyout unlocks unlimited formulas, IFRA Category 4 dermal safety warnings, batch raw-material costing, printable PDF Formula Cards, and CSV/JSON export.",
+          concHeading: "Concentration Types",
+          trustTitle: "100% offline. No ads. No account. No data collection.",
+          trustDesc: "Your formulas and oil library stay on your iPhone or iPad. Nothing leaves your device.",
           popularGuidesLabel: "Popular IFRA, Specific Gravity & Candle Load Calculators",
           guideBergamot: "Bergamot 0.40% IFRA",
           guideSoy: "464 Soy Wax 8% Load",
@@ -587,15 +615,34 @@
           heroLabel: "無料オンライン調香計算機 & iOS レシピ帳",
           tagline: "香料・無水エタノール・精製水の比率とトップ/ミドル/ベース配合を即座に計算。レシピ保存やバッチ倍率は iPhone / iPad で。",
           storeCta: "App Store で入手",
-          storePrice: "2レシピ無料 · Pro 買い切り",
+          storePrice: "2レシピ無料 · ¥1,500 買い切り Pro",
           calcTitle: "香水希釈・グラム換算 & IFRA 安全計算機",
           calcSub: "登録不要 · 0.01g 比重換算 · ブラウザで即計算",
           sgPresetLabel: "香料の比重 (g/ml) & IFRA 第4類上限クイック判定",
           sgUnit: "g/ml (20°C)",
-          cogsOilLabel: "香料 $/ml",
-          cogsAlcLabel: "無水エタノール $/100ml",
-          resCogsTotal: "概算原料原価",
+          cogsOilLabel: "香料 原価 ($/ml)",
+          cogsAlcLabel: "エタノール ($/100ml)",
+          resCogsTotal: "概算原料原価 (円換算)",
           resCogsBottle: "1本あたり原価",
+          navCalc: "希釈 & IFRA 計算機",
+          navGuides: "54種 精油・ワックスガイド",
+          navCompare: "無料版 vs Pro (¥1,500)",
+          copyBtn: "配合メモをコピー",
+          copiedBtn: "コピー完了 ✓",
+          featHeading: "iOS 調香レシピ帳の主な機能",
+          feat1Title: "保存できる配合レシピ帳 & 香料ライブラリ",
+          feat1Desc: "香料名・学名・仕入先・比重を登録して保存し、次回の調合や改良時にすぐ再利用できます。",
+          feat2Title: "5つの賦香率タイプに対応",
+          feat2Desc: "EDC (2-5%)、EDT (5-15%)、EDP (15-20%)、Parfum (20-30%)、Extrait (30-40%) をワンタップ切替。",
+          feat3Title: "バージョン履歴 & いつでも復元",
+          feat3Desc: "配合を修正するたびに自動で履歴スナップショットを保存。過去の試作比率へいつでも戻せます。",
+          feat4Title: "0.5x〜10x バッチ倍率 & ノート別内訳",
+          feat4Desc: "5ml試作サンプルから10倍量産バッチまで自動換算。トップ/ミドル/ベース別の正確な ml・g 数を色分け表示。",
+          feat5Title: "2件無料 + ¥1,500 一度きりの Pro 買い切り",
+          feat5Desc: "レシピ 2 件・香料 20 件まで完全無料。¥1,500 の一度きり買い切りで無制限レシピ、IFRA 第4類安全警告、バッチ原価計算、印刷用 PDF レシピカード、CSV/JSON 書き出しを解放。",
+          concHeading: "対応濃度タイプ一覧",
+          trustTitle: "100% オフライン動作 · 広告なし · アカウント登録不要",
+          trustDesc: "すべての配合レシピと香料データはあなたの iPhone / iPad 端末内にのみ保存され、外部へ送信されません。",
           popularGuidesLabel: "人気の IFRA・比重換算・キャンドル配合ガイド",
           guideBergamot: "ベルガモット 0.40% 上限",
           guideSoy: "ソイワックス 8% 配合",
@@ -625,7 +672,7 @@
           cmpWeb1: "• 単一香料の ml / グラム換算",
           cmpWeb2: "• 54種の精油・キャンドル比率ガイド",
           cmpWeb3: "• ブラウザ単発計算のみ（保存不可）",
-          cmpAppTitle: "Perfume Ratio iOS（Pro 買い切り）",
+          cmpAppTitle: "Perfume Ratio iOS（¥1,500 買い切り Pro）",
           cmpApp1: "• 複数香料の配合レシピ無制限保存（2件無料）",
           cmpApp2: "• IFRA 第4類安全警告 + 1本あたり原価自動試算",
           cmpApp3: "• 印刷用 PDF レシピカード & CSV/JSON バックアップ"
@@ -671,6 +718,25 @@
       document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (el) {
         el.addEventListener('click', function () { fireFactoryBeacon('store_click'); });
       });
+      var copyBtn = document.getElementById('copyFormulaBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var summary = [
+            'Perfume Ratio — ' + concOut.textContent + ' | ' + document.getElementById('totMl').textContent,
+            'Oil: ' + document.getElementById('oilRes').textContent + ' (' + document.getElementById('oilGrams').textContent + ', ' + document.getElementById('oilDrops').textContent + ' drops)',
+            'Alcohol: ' + document.getElementById('alcRes').textContent + ' (' + document.getElementById('alcGrams').textContent + ')',
+            'Water: ' + document.getElementById('watRes').textContent + ' (' + document.getElementById('watGrams').textContent + ')',
+            'Notes T/M/B: ' + document.getElementById('topOut').textContent + ' / ' + document.getElementById('midOut').textContent + ' / ' + document.getElementById('baseOut').textContent,
+            ifraAlert.textContent
+          ].join('\n');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summary).then(function () {
+              copyBtn.textContent = i18n[currentLang].copiedBtn;
+              setTimeout(function () { copyBtn.textContent = i18n[currentLang].copyBtn; }, 2000);
+            }).catch(function () {});
+          }
+        });
+      }
     })();
   </script>
 </body>
